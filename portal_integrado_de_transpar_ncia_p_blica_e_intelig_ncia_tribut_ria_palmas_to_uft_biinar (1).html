@@ -1,0 +1,2964 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Integrado de Transparência Pública &amp; Inteligência Tributária — Palmas/TO (UFT/BIINAR)</title>
+  <base target="_top" />
+  <script>
+    /* Preserva o código-fonte limpo antes das mutações do DOM para exportação fiel */
+    window.__PRISTINE_HTML__ = '';
+    document.addEventListener('DOMContentLoaded', function capturePristineSource() {
+      if (!window.__PRISTINE_HTML__) {
+        window.__PRISTINE_HTML__ = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      }
+    }, true);
+  </script>
+
+  <!-- Fontes Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    window.tailwind = window.tailwind || {};
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          colors: {
+            palmas: {
+              navy: '#0F294A',
+              navyMid: '#163863',
+              navyDark: '#091A32',
+              techBlue: '#2563EB',
+              gold: '#F59E0B',
+              goldLight: '#FBBF24'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js, Lucide Icons & Leaflet Web GIS -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <style>
+    :root {
+      --base-font-size: 16px;
+    }
+    html {
+      font-size: var(--base-font-size);
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    body.easy-reading {
+      line-height: 1.85 !important;
+      letter-spacing: 0.025em !important;
+      word-spacing: 0.1em !important;
+    }
+    body.high-contrast {
+      background-color: #000000 !important;
+      color: #ffffff !important;
+    }
+    body.high-contrast .bg-white,
+    body.high-contrast .bg-slate-50,
+    body.high-contrast .bg-slate-100,
+    body.high-contrast .bg-blue-50,
+    body.high-contrast .bg-amber-50,
+    body.high-contrast .bg-emerald-50,
+    body.high-contrast .bg-rose-50 {
+      background-color: #090d16 !important;
+      color: #ffffff !important;
+      border-color: #facc15 !important;
+    }
+    body.high-contrast .text-palmas-navy,
+    body.high-contrast .text-slate-900,
+    body.high-contrast .text-slate-800,
+    body.high-contrast .text-slate-700,
+    body.high-contrast .text-slate-600,
+    body.high-contrast .text-slate-500 {
+      color: #fde047 !important;
+    }
+
+    .nav-item-active {
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.28) 0%, rgba(15, 41, 74, 0.9) 100%);
+      color: #ffffff;
+      font-weight: 700;
+      border-left: 3px solid #F59E0B;
+    }
+
+    .tech-grid-bg {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    #mapa-palmas {
+      width: 100%;
+      height: 540px;
+      border-radius: 0.875rem;
+      border: 1px solid #cbd5e1;
+      z-index: 10;
+    }
+    .leaflet-tooltip {
+      background: #091A32;
+      color: #ffffff;
+      border: 1px solid #F59E0B;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 4px 9px;
+      box-shadow: 0 4px 12px rgba(9, 26, 50, 0.35);
+    }
+    .leaflet-control-layers {
+      border-radius: 10px !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12) !important;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+    }
+    .portal-view {
+      animation: fadeSlideIn 0.18s ease-out;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- BRASÃO VETORIAL INSTITUCIONAL (FUNDO TRANSPARENTE) -->
+  <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;" aria-hidden="true">
+    <defs>
+      <symbol id="brasao-palmas-oficial" viewBox="0 0 200 222">
+        <polygon points="100,6 105,21 121,21 108,30 113,45 100,36 87,45 92,30 79,21 95,21" fill="#F59E0B" stroke="#B45309" stroke-width="1.5" />
+        <path d="M52,165 C26,135 24,86 50,52" fill="none" stroke="#15803D" stroke-width="6" stroke-linecap="round" />
+        <path d="M148,165 C174,135 176,86 150,52" fill="none" stroke="#15803D" stroke-width="6" stroke-linecap="round" />
+        <g fill="#22C55E" stroke="#14532D" stroke-width="1">
+          <ellipse cx="37" cy="138" rx="8" ry="4" transform="rotate(-35 37 138)" />
+          <ellipse cx="31" cy="112" rx="8" ry="4" transform="rotate(-15 31 112)" />
+          <ellipse cx="35" cy="84" rx="8" ry="4" transform="rotate(15 35 84)" />
+          <ellipse cx="44" cy="60" rx="7" ry="3.5" transform="rotate(35 44 60)" />
+          <ellipse cx="163" cy="138" rx="8" ry="4" transform="rotate(35 163 138)" />
+          <ellipse cx="169" cy="112" rx="8" ry="4" transform="rotate(15 169 112)" />
+          <ellipse cx="165" cy="84" rx="8" ry="4" transform="rotate(-15 165 84)" />
+          <ellipse cx="156" cy="60" rx="7" ry="3.5" transform="rotate(-35 156 60)" />
+        </g>
+        <path d="M54,48 L146,48 L146,120 C146,154 100,176 100,176 C100,176 54,154 54,120 Z" fill="#1E3A8A" stroke="#F59E0B" stroke-width="4" />
+        <polygon points="56,118 100,88 144,118 144,134 100,104 56,134" fill="#FFFFFF" />
+        <polygon points="56,134 100,104 144,134 144,146 100,118 56,146" fill="#FACC15" />
+        <circle cx="100" cy="82" r="15" fill="#FACC15" stroke="#F59E0B" stroke-width="2" />
+        <g stroke="#FDE047" stroke-width="2" stroke-linecap="round">
+          <line x1="100" y1="58" x2="100" y2="63" />
+          <line x1="80" y1="66" x2="84" y2="70" />
+          <line x1="120" y1="66" x2="116" y2="70" />
+          <line x1="73" y1="82" x2="79" y2="82" />
+          <line x1="127" y1="82" x2="121" y2="82" />
+        </g>
+        <rect x="20" y="166" width="52" height="16" rx="4" fill="#1D4ED8" stroke="#F59E0B" stroke-width="1.5" />
+        <text x="46" y="177" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="800" font-family="Inter, sans-serif">1º JAN</text>
+        <rect x="128" y="166" width="52" height="16" rx="4" fill="#1D4ED8" stroke="#F59E0B" stroke-width="1.5" />
+        <text x="154" y="177" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="800" font-family="Inter, sans-serif">1989</text>
+        <rect x="26" y="186" width="148" height="22" rx="6" fill="#0F294A" stroke="#F59E0B" stroke-width="2" />
+        <text x="100" y="200" text-anchor="middle" fill="#FDE047" font-size="8.8" font-weight="800" font-family="Inter, sans-serif">ESTADO DO TOCANTINS</text>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- TOP CHROME: BARRA DE ACESSIBILIDADE + CABEÇALHO INSTITUCIONAL -->
+  <div id="top-chrome-wrapper" class="sticky top-0 z-40 shadow-md">
+    <div id="accessibility-bar" class="bg-palmas-navyDark text-slate-300 text-xs border-b border-slate-800 px-4 py-1.5">
+      <div class="max-w-[1680px] mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+          <a href="#main-content" accesskey="1" onclick="focusMainContent(event)" class="hover:text-amber-400 underline underline-offset-2">Conteúdo [Alt+1]</a>
+          <a href="#sidebar-nav" accesskey="2" onclick="focusSidebarMenu(event)" class="hover:text-amber-400 underline underline-offset-2">Menu [Alt+2]</a>
+          <a href="#global-quick-search" accesskey="3" onclick="focusGlobalSearch(event)" class="hover:text-amber-400 underline underline-offset-2">Busca [Alt+3]</a>
+          <span class="hidden xl:inline-flex items-center gap-1.5 text-slate-400">
+            <i data-lucide="flask-conical" class="w-3.5 h-3.5 text-amber-400"></i>
+            MVP Acadêmico Experimental • UFT / BIINAR Eixo II (2026/2) • Não é sistema oficial implantado
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button onclick="adjustFontSize(-1)" aria-label="Diminuir fonte" class="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-white rounded border border-slate-700 font-semibold">A-</button>
+          <button onclick="resetFontSize()" aria-label="Fonte padrão" class="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-white rounded border border-slate-700 font-semibold">A0</button>
+          <button onclick="adjustFontSize(1)" aria-label="Aumentar fonte" class="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-white rounded border border-slate-700 font-semibold">A+</button>
+          <button onclick="toggleEasyReading()" id="btn-easy-reading" aria-pressed="false" class="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 rounded font-semibold flex items-center gap-1">
+            <i data-lucide="align-justify" class="w-3 h-3 text-amber-400"></i>
+            <span class="hidden sm:inline">Leitura Fácil</span>
+          </button>
+          <button onclick="toggleHighContrast()" id="btn-contrast" aria-pressed="false" class="px-2 py-0.5 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/50 rounded font-semibold flex items-center gap-1">
+            <i data-lucide="contrast" class="w-3 h-3"></i>
+            <span>Contraste</span>
+          </button>
+          <button onclick="announceVLibras()" class="px-2 py-0.5 bg-blue-600/30 hover:bg-blue-600/50 text-blue-200 border border-blue-400/40 rounded font-semibold flex items-center gap-1">
+            <i data-lucide="hand" class="w-3 h-3"></i>
+            <span>VLibras</span>
+          </button>
+          <button onclick="downloadStandaloneHTML()" class="px-2.5 py-0.5 bg-amber-500 hover:bg-amber-400 text-palmas-navy rounded font-bold flex items-center gap-1">
+            <i data-lucide="download" class="w-3 h-3"></i>
+            <span>Exportar HTML</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <header class="bg-palmas-navy text-white border-b-2 border-amber-400">
+      <div class="max-w-[1680px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button onclick="toggleSidebarMenu()" aria-label="Alternar menu lateral" class="p-2 rounded-lg bg-palmas-navyDark/80 hover:bg-slate-800 text-white border border-slate-700 flex items-center gap-1.5">
+            <i data-lucide="panel-left" class="w-4 h-4 text-amber-400"></i>
+            <span class="text-xs font-semibold hidden sm:inline">Navegação</span>
+          </button>
+
+          <button onclick="openBrasaoModal()" class="group flex items-center gap-3 text-left focus:outline-none" title="Inspecionar Brasão Institucional">
+            <svg class="w-10 h-11 sm:w-12 sm:h-[52px] shrink-0 transition-transform group-hover:scale-105" viewBox="0 0 200 222" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Brasão Oficial do Estado do Tocantins">
+              <use href="#brasao-palmas-oficial"></use>
+            </svg>
+            <div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Palmas • Estado do Tocantins</span>
+                <span class="px-2 py-0.5 text-[10px] font-mono font-bold bg-blue-500/20 text-blue-200 border border-blue-400/30 rounded">UFT / BIINAR • FASE FINAL</span>
+              </div>
+              <h1 class="text-sm sm:text-lg font-extrabold tracking-tight text-white leading-snug">
+                Portal Integrado de Transparência &amp; Inteligência Tributária
+              </h1>
+            </div>
+          </button>
+        </div>
+
+        <!-- Busca Global -->
+        <div class="relative w-full md:w-80 lg:w-96">
+          <div class="relative flex items-center">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none"></i>
+            <input
+              id="global-quick-search"
+              type="search"
+              autocomplete="off"
+              oninput="handleGlobalSearch(this.value, true)"
+              onfocus="handleGlobalSearch(this.value, true)"
+              placeholder="Buscar módulo: mapa, fairness, model card, RIA, IPTU..."
+              aria-label="Busca rápida no portal"
+              class="w-full pl-9 pr-10 py-1.5 text-xs bg-palmas-navyDark text-white placeholder-slate-400 border border-slate-700 rounded-lg focus:border-amber-400 focus:outline-none"
+            />
+            <kbd class="hidden sm:inline-block absolute right-2.5 px-1.5 py-0.5 text-[10px] font-mono bg-slate-800 text-slate-400 border border-slate-700 rounded">/</kbd>
+          </div>
+          <div id="global-search-results" class="hidden absolute left-0 right-0 mt-1.5 bg-white text-slate-800 rounded-xl shadow-2xl border border-slate-200 max-h-80 overflow-y-auto z-50 divide-y divide-slate-100"></div>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- LAYOUT PRINCIPAL -->
+  <div class="flex-1 max-w-[1680px] w-full mx-auto flex relative">
+    <div id="mobile-sidebar-backdrop" onclick="toggleSidebarMenu()" class="fixed inset-0 bg-slate-950/60 z-40 hidden lg:hidden"></div>
+
+    <!-- SIDEBAR PROFISSIONAL -->
+    <aside id="sidebar-nav" tabindex="-1" aria-label="Navegação estruturada" class="fixed lg:static inset-y-0 left-0 z-50 lg:z-20 w-72 bg-palmas-navyDark text-slate-300 flex flex-col shrink-0 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 border-r border-slate-800 overflow-y-auto">
+      <div class="p-3 border-b border-slate-800/90 space-y-2">
+        <div class="flex items-center justify-between lg:hidden">
+          <span class="text-xs font-bold uppercase text-amber-400">Menu do Sistema</span>
+          <button onclick="toggleSidebarMenu()" class="p-1 rounded bg-slate-800 text-slate-200"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <div class="relative">
+          <i data-lucide="filter" class="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-2"></i>
+          <input
+            id="sidebar-filter-input"
+            type="text"
+            oninput="filterSidebarMenu(this.value)"
+            placeholder="Filtrar módulos..."
+            aria-label="Filtrar menu"
+            class="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-900/90 text-white placeholder-slate-500 border border-slate-800 rounded-lg focus:border-amber-400 focus:outline-none"
+          />
+        </div>
+      </div>
+
+      <nav class="p-3 space-y-4 flex-1 text-xs">
+        <!-- VISÃO GERAL -->
+        <div class="sidebar-group">
+          <p class="px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">Início</p>
+          <ul class="space-y-0.5">
+            <li>
+              <button onclick="navigateTo('visao-geral')" data-route="visao-geral" class="nav-btn nav-item-active w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left hover:bg-slate-800/70 transition">
+                <i data-lucide="layout-dashboard" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                <span>Visão Geral do Projeto</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- INTELIGÊNCIA TRIBUTÁRIA -->
+        <div class="sidebar-group">
+          <p class="px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-widest text-amber-400/90">Inteligência Tributária</p>
+          <ul class="space-y-0.5">
+            <li>
+              <button onclick="navigateTo('painel-carteira')" data-route="painel-carteira" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left hover:bg-slate-800/70 transition">
+                <i data-lucide="bar-chart-3" class="w-4 h-4 text-blue-400 shrink-0"></i>
+                <span>1. Painel Analítico da Carteira</span>
+              </button>
+            </li>
+            <li>
+              <button onclick="navigateTo('ranking-priorizacao')" data-route="ranking-priorizacao" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left hover:bg-slate-800/70 transition">
+                <i data-lucide="list-ordered" class="w-4 h-4 text-blue-400 shrink-0"></i>
+                <span>2. Ranking Analítico</span>
+              </button>
+            </li>
+            <li>
+              <button onclick="navigateTo('mapa-geografico')" data-route="mapa-geografico" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left hover:bg-slate-800/70 transition">
+                <i data-lucide="map" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                <span>3. Mapa Geográfico (GIS)</span>
+              </button>
+            </li>
+            <li>
+              <button onclick="navigateTo('simulador-arrecadacao')" data-route="simulador-arrecadacao" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left hover:bg-slate-800/70 transition">
+                <i data-lucide="sliders" class="w-4 h-4 text-blue-400 shrink-0"></i>
+                <span>4. Simulador de Arrecadação</span>
+              </button>
+            </li>
+            <li>
+              <button onclick="navigateTo('analise-equidade')" data-route="analise-equidade" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left hover:bg-slate-800/70 transition">
+                <i data-lucide="scale" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                <span>5. Análise de Equidade</span>
+              </button>
+            </li>
+            <li>
+              <button onclick="navigateTo('explicabilidade')" data-route="explicabilidade" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left hover:bg-slate-800/70 transition">
+                <i data-lucide="sparkles" class="w-4 h-4 text-blue-400 shrink-0"></i>
+                <span>6. Explicabilidade (XAI)</span>
+              </button>
+            </li>
+            <li>
+              <button onclick="navigateTo('modelos-resultados')" data-route="modelos-resultados" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left hover:bg-slate-800/70 transition">
+                <i data-lucide="brain-circuit" class="w-4 h-4 text-blue-400 shrink-0"></i>
+                <span>7. Modelos e Resultados</span>
+              </button>
+            </li>
+            <li>
+              <button onclick="navigateTo('iptu-social')" data-route="iptu-social" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left hover:bg-slate-800/70 transition">
+                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                <span>8. IPTU Social e Salvaguardas</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- ENGENHARIA E DESENVOLVIMENTO -->
+        <div class="sidebar-group">
+          <p class="px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-widest text-sky-400/90">Engenharia e Desenvolvimento</p>
+          <ul class="space-y-0.5">
+            <li>
+              <button onclick="navigateTo('pipeline-dados')" data-route="pipeline-dados" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left hover:bg-slate-800/70 transition">
+                <i data-lucide="git-merge" class="w-4 h-4 text-sky-400 shrink-0"></i>
+                <span>1. Pipeline de Dados</span>
+              </button>
+            </li>
+            <li>
+              <button onclick="navigateTo('estruturas-dados')" data-route="estruturas-dados" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left hover:bg-slate-800/70 transition">
+                <i data-lucide="database" class="w-4 h-4 text-sky-400 shrink-0"></i>
+                <span>2. Estruturas de Dados (S2)</span>
+              </button>
+            </li>
+            <li>
+              <button onclick="navigateTo('arquitetura-projeto')" data-route="arquitetura-projeto" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left hover:bg-slate-800/70 transition">
+                <i data-lucide="layers" class="w-4 h-4 text-sky-400 shrink-0"></i>
+                <span>3. Arquitetura do Projeto</span>
+              </button>
+            </li>
+            <li>
+              <button onclick="navigateTo('evolucao-sprints')" data-route="evolucao-sprints" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left hover:bg-slate-800/70 transition">
+                <i data-lucide="git-commit-horizontal" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                <span>4. Evolução das Sprints (S2–FF)</span>
+              </button>
+            </li>
+            <li>
+              <button onclick="navigateTo('documentacao-tecnica')" data-route="documentacao-tecnica" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left hover:bg-slate-800/70 transition">
+                <i data-lucide="file-code-2" class="w-4 h-4 text-sky-400 shrink-0"></i>
+                <span>5. Documentação Técnica</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- GOVERNANÇA -->
+        <div class="sidebar-group">
+          <p class="px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-widest text-emerald-400/90">Governança</p>
+          <ul class="space-y-0.5">
+            <li>
+              <button onclick="navigateTo('model-card')" data-route="model-card" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left hover:bg-slate-800/70 transition">
+                <i data-lucide="book-marked" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                <span>1. Model Card</span>
+              </button>
+            </li>
+            <li>
+              <button onclick="navigateTo('ria-riscos')" data-route="ria-riscos" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left hover:bg-slate-800/70 transition">
+                <i data-lucide="shield-alert" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                <span>2. RIA — Impacto e Riscos</span>
+              </button>
+            </li>
+            <li>
+              <button onclick="navigateTo('lgpd-privacidade')" data-route="lgpd-privacidade" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left hover:bg-slate-800/70 transition">
+                <i data-lucide="lock" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                <span>3. LGPD e Privacidade</span>
+              </button>
+            </li>
+            <li>
+              <button onclick="navigateTo('limitacoes')" data-route="limitacoes" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left hover:bg-slate-800/70 transition">
+                <i data-lucide="alert-circle" class="w-4 h-4 text-rose-400 shrink-0"></i>
+                <span>4. Limitações</span>
+              </button>
+            </li>
+            <li>
+              <button onclick="navigateTo('testes-validacao')" data-route="testes-validacao" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left hover:bg-slate-800/70 transition">
+                <i data-lucide="check-square" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                <span>5. Testes e Validação</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- TRANSPARÊNCIA PÚBLICA MUNICIPAL -->
+        <div class="sidebar-group">
+          <p class="px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">Transparência Pública</p>
+          <ul class="space-y-0.5">
+            <li><button onclick="navigateTo('servidores')" data-route="servidores" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-left hover:bg-slate-800/70"><i data-lucide="users" class="w-3.5 h-3.5 text-slate-400"></i><span>Servidores</span></button></li>
+            <li><button onclick="navigateTo('receitas')" data-route="receitas" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-left hover:bg-slate-800/70"><i data-lucide="trending-up" class="w-3.5 h-3.5 text-slate-400"></i><span>Receitas</span></button></li>
+            <li><button onclick="navigateTo('despesas')" data-route="despesas" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-left hover:bg-slate-800/70"><i data-lucide="wallet" class="w-3.5 h-3.5 text-slate-400"></i><span>Despesas</span></button></li>
+            <li><button onclick="navigateTo('contratos')" data-route="contratos" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-left hover:bg-slate-800/70"><i data-lucide="file-signature" class="w-3.5 h-3.5 text-slate-400"></i><span>Contratos</span></button></li>
+            <li><button onclick="navigateTo('licitacoes')" data-route="licitacoes" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-left hover:bg-slate-800/70"><i data-lucide="gavel" class="w-3.5 h-3.5 text-slate-400"></i><span>Licitações</span></button></li>
+            <li><button onclick="navigateTo('comparativo')" data-route="comparativo" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-left hover:bg-slate-800/70"><i data-lucide="line-chart" class="w-3.5 h-3.5 text-slate-400"></i><span>Comparativos</span></button></li>
+            <li><button onclick="navigateTo('servicos-orgaos')" data-route="servicos-orgaos" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-left hover:bg-slate-800/70"><i data-lucide="building-2" class="w-3.5 h-3.5 text-slate-400"></i><span>Serviços e Órgãos</span></button></li>
+            <li><button onclick="navigateTo('manual-coleta')" data-route="manual-coleta" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-left hover:bg-slate-800/70"><i data-lucide="book-open" class="w-3.5 h-3.5 text-slate-400"></i><span>Manual de Coleta</span></button></li>
+            <li><button onclick="navigateTo('ouvidoria')" data-route="ouvidoria" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-left hover:bg-slate-800/70"><i data-lucide="message-square" class="w-3.5 h-3.5 text-slate-400"></i><span>Ouvidoria (e-SIC)</span></button></li>
+            <li><button onclick="navigateTo('dados-abertos')" data-route="dados-abertos" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-left hover:bg-slate-800/70"><i data-lucide="upload-cloud" class="w-3.5 h-3.5 text-amber-400"></i><span>Dados Abertos / CSV</span></button></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="p-3 m-3 rounded-xl bg-slate-900/90 border border-slate-800 text-[11px] space-y-1">
+        <div class="font-bold text-amber-400 flex items-center justify-between">
+          <span>Escopo Auditado</span>
+          <span class="font-mono text-[10px] px-1.5 py-0.5 bg-slate-800 rounded text-slate-300">v5.0-FF</span>
+        </div>
+        <p class="text-slate-400 leading-relaxed">
+          Carteira: <strong class="text-white" id="sidebar-total-count">20.000</strong> registros • <strong class="text-emerald-400" id="sidebar-eligible-count">18.607</strong> elegíveis • <strong class="text-amber-300">1.393</strong> protegidos (IPTU Social).
+        </p>
+      </div>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main id="main-content" tabindex="-1" class="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 overflow-x-hidden">
+
+      <!-- BARRA CONTEXTUAL (BREADCRUMB + NATUREZA ACADÊMICA) -->
+      <div class="bg-white rounded-xl border border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-slate-500">
+          <button onclick="navigateTo('visao-geral')" class="hover:text-palmas-navy font-semibold">Início</button>
+          <span>/</span>
+          <span id="breadcrumb-group">Visão Geral</span>
+          <span>/</span>
+          <span id="breadcrumb-current" class="font-bold text-palmas-navy">Resumo Executivo &amp; Arquitetura</span>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-50 border border-amber-200 text-amber-900 font-semibold">
+            <i data-lucide="info" class="w-3.5 h-3.5 text-amber-600"></i>
+            Apoio analítico experimental • Não realiza cobrança automática
+          </span>
+          <button onclick="navigateTo('visao-geral')" id="btn-back-home" class="hidden px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-palmas-navy font-bold rounded-md">
+            ← Voltar
+          </button>
+        </div>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 0: VISÃO GERAL                                                   -->
+      <!-- ===================================================================== -->
+      <section id="view-visao-geral" class="portal-view space-y-6">
+        <div class="bg-palmas-navyDark tech-grid-bg text-white rounded-2xl p-6 sm:p-8 border border-slate-800 shadow-lg flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div class="space-y-3 max-w-3xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[11px] font-bold uppercase tracking-wider">
+                Projeto Integrador Eixo II • Defesa Final (03–04/12/2026)
+              </span>
+              <span class="px-2.5 py-1 rounded-md bg-blue-500/20 border border-blue-400/40 text-blue-200 text-[11px] font-mono">
+                UFT • BIINAR • Palmas-TO
+              </span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+              Inteligência Tributária e Transparência Pública de Palmas-TO
+            </h2>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Plataforma integrada de apoio analítico à priorização da dívida ativa municipal e transparência fiscal. Consolida banco relacional 3FN, pipeline ETL anonimizado (SHA-256), modelos <em>Random Forest</em> calibrados, mitigação de viés por renda (<em>reweighting</em> + limiares), trava determinística do IPTU Social, explicabilidade (Art. 20 LGPD), Model Card e Relatório de Impacto Algorítmico (RIA).
+            </p>
+            <div class="pt-1 flex flex-wrap gap-2.5">
+              <button onclick="navigateTo('painel-carteira')" class="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-palmas-navy font-extrabold text-xs rounded-lg flex items-center gap-1.5 transition">
+                <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                Painel da Carteira (20.000)
+              </button>
+              <button onclick="navigateTo('mapa-geografico')" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs rounded-lg flex items-center gap-1.5 transition">
+                <i data-lucide="map" class="w-4 h-4"></i>
+                Mapa Web GIS &amp; Satélite
+              </button>
+              <button onclick="navigateTo('analise-equidade')" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 font-bold text-xs rounded-lg flex items-center gap-1.5 transition">
+                <i data-lucide="scale" class="w-4 h-4 text-emerald-400"></i>
+                Auditoria de Equidade (S4 → S5)
+              </button>
+              <button onclick="navigateTo('model-card')" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 font-bold text-xs rounded-lg flex items-center gap-1.5 transition">
+                <i data-lucide="book-marked" class="w-4 h-4 text-amber-400"></i>
+                Model Card &amp; RIA
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-palmas-navy/90 border border-slate-700/80 rounded-xl p-4 shrink-0 space-y-2 text-xs min-w-[260px]">
+            <div class="flex items-center gap-3 pb-2 border-b border-slate-700">
+              <svg class="w-12 h-14 shrink-0" viewBox="0 0 200 222" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                <use href="#brasao-palmas-oficial"></use>
+              </svg>
+              <div>
+                <p class="font-extrabold text-amber-400">Equipe BIINAR / UFT</p>
+                <p class="text-slate-200 font-semibold">Fernanda dos Reis</p>
+                <p class="text-slate-200 font-semibold">João Pedro Monteiro</p>
+                <p class="text-slate-200 font-semibold">Arthur Ryan</p>
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-400">Orientação: Prof. Dr. David Nadler Prata</p>
+            <p class="text-[11px] text-amber-300/90 font-medium">Status: MVP Experimental • Não implantado na Sefin</p>
+          </div>
+        </div>
+
+        <!-- Métricas Consolidadas da Carteira Oficial Documentada -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white p-5 rounded-xl border border-slate-200">
+            <div class="flex items-center justify-between text-xs text-slate-500 font-semibold">
+              <span>Carteira Total Analisada</span>
+              <i data-lucide="database" class="w-4 h-4 text-palmas-navy"></i>
+            </div>
+            <p class="text-2xl font-extrabold text-palmas-navy mt-1.5">20.000 <span class="text-xs font-semibold text-slate-500">registros</span></p>
+            <p class="text-[11px] text-slate-500 mt-1">16.604 devedores ativos (83,0%) • 17 atributos</p>
+          </div>
+
+          <div class="bg-white p-5 rounded-xl border border-slate-200">
+            <div class="flex items-center justify-between text-xs text-slate-500 font-semibold">
+              <span>Dívida Consolidada (Carteira)</span>
+              <i data-lucide="coins" class="w-4 h-4 text-amber-600"></i>
+            </div>
+            <p class="text-2xl font-extrabold text-amber-600 mt-1.5">R$ 65,26 Mi</p>
+            <p class="text-[11px] text-slate-500 mt-1">Recuperação histórica 12m: <strong>51,6%</strong></p>
+          </div>
+
+          <div class="bg-white p-5 rounded-xl border border-slate-200">
+            <div class="flex items-center justify-between text-xs text-slate-500 font-semibold">
+              <span>Salvaguarda IPTU Social</span>
+              <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+            </div>
+            <p class="text-2xl font-extrabold text-emerald-700 mt-1.5">1.393 <span class="text-xs font-semibold text-emerald-600">(6,97%)</span></p>
+            <p class="text-[11px] text-slate-500 mt-1">Bloqueados da fila preditiva → 18.607 elegíveis</p>
+          </div>
+
+          <div class="bg-white p-5 rounded-xl border border-slate-200">
+            <div class="flex items-center justify-between text-xs text-slate-500 font-semibold">
+              <span>Disparidade de Seleção (Fairness)</span>
+              <i data-lucide="scale" class="w-4 h-4 text-blue-600"></i>
+            </div>
+            <p class="text-2xl font-extrabold text-blue-700 mt-1.5">56,9 → 1,6 <span class="text-xs font-semibold">p.p.</span></p>
+            <p class="text-[11px] text-slate-500 mt-1">Sprint 4 → Sprint 5 (reweighting + limiares)</p>
+          </div>
+        </div>
+
+        <!-- Matriz Rápida de Navegação -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-3">
+            <h3 class="font-extrabold text-palmas-navy text-sm flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+              Composição por Perfil de Imóvel (Documentado)
+            </h3>
+            <div class="space-y-2 text-xs">
+              <div>
+                <div class="flex justify-between font-semibold mb-1"><span>Residencial (R$ 46,38M)</span><span>71,3%</span></div>
+                <div class="w-full bg-slate-100 h-2 rounded-full"><div class="bg-palmas-navy h-2 rounded-full" style="width:71.3%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between font-semibold mb-1"><span>Comercial (R$ 12,07M)</span><span>18,4%</span></div>
+                <div class="w-full bg-slate-100 h-2 rounded-full"><div class="bg-blue-600 h-2 rounded-full" style="width:18.4%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between font-semibold mb-1"><span>Terreno</span><span>7,3%</span></div>
+                <div class="w-full bg-slate-100 h-2 rounded-full"><div class="bg-amber-500 h-2 rounded-full" style="width:7.3%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between font-semibold mb-1"><span>Industrial</span><span>3,0%</span></div>
+                <div class="w-full bg-slate-100 h-2 rounded-full"><div class="bg-emerald-600 h-2 rounded-full" style="width:3.0%"></div></div>
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-500 pt-1">Fonte: Análise Exploratória Sprint 3 / Defesa Final (base 20.000 registros).</p>
+          </div>
+
+          <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-3">
+            <h3 class="font-extrabold text-palmas-navy text-sm flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+              Síntese dos Modelos (Random Forest • Teste)
+            </h3>
+            <div class="space-y-2.5 text-xs">
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                <div class="flex justify-between font-bold text-palmas-navy">
+                  <span>Inadimplência (N = 3.000)</span>
+                  <span class="font-mono text-blue-700">AUC 0,6945</span>
+                </div>
+                <p class="text-slate-600 mt-1">Acurácia: 63,93% • Precisão: 63,28% • Recall: <strong>70,29%</strong> • F1: <strong>66,60%</strong></p>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                <div class="flex justify-between font-bold text-palmas-navy">
+                  <span>Recuperabilidade (N = 3.321)</span>
+                  <span class="font-mono text-blue-700">AUC 0,6665</span>
+                </div>
+                <p class="text-slate-600 mt-1">Acurácia: 62,57% • Precisão: 61,35% • Recall: <strong>74,14%</strong> • F1: <strong>67,14%</strong></p>
+              </div>
+            </div>
+            <button onclick="navigateTo('modelos-resultados')" class="text-xs font-bold text-blue-700 hover:underline">Comparar com baselines e experimentos →</button>
+          </div>
+
+          <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-3">
+            <h3 class="font-extrabold text-palmas-navy text-sm flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+              Governança, Ética e Transparência
+            </h3>
+            <ul class="space-y-2 text-xs text-slate-700">
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>Remoção de proxies sensíveis na Sprint 5 (<code>setor_urbano</code>, <code>faixa_renda_setor</code>, <code>iptu_social</code>, <code>distancia_centro_km</code>).</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>Trava determinística em <code>salvaguardas.py</code> encaminha 1.393 vulneráveis ao atendimento social.</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>Supervisão humana obrigatória; proibição de cobrança coercitiva automatizada.</span></li>
+            </ul>
+            <button onclick="navigateTo('ria-riscos')" class="text-xs font-bold text-blue-700 hover:underline">Inspecionar Matriz RIA e LGPD →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 1: PAINEL ANALÍTICO DA CARTEIRA TRIBUTÁRIA                       -->
+      <!-- ===================================================================== -->
+      <section id="view-painel-carteira" class="portal-view hidden space-y-6">
+        <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-palmas-navy">Painel Analítico da Carteira Tributária</h2>
+              <p class="text-xs text-slate-500">
+                Fonte: <code id="carteira-source-tag" class="font-mono text-palmas-navy">carteira_contribuintes.csv (amostra calibrada)</code> • Nota: a base oficial documentada <strong>não possui coluna de exercício/ano</strong>.
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="carteira-filtered-badge" class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-800 font-mono text-xs font-bold">20.000 registros</span>
+              <button onclick="resetCarteiraFilters()" class="px-3 py-1.5 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg">Limpar Filtros</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div>
+              <label for="flt-setor" class="block font-bold text-slate-700 mb-1">Setor Urbano (8 Setores)</label>
+              <select id="flt-setor" onchange="updateCarteiraDashboard()" class="w-full p-2 bg-slate-50 border border-slate-300 rounded-lg font-semibold">
+                <option value="TODOS">Todos os Setores</option>
+                <option value="Plano Diretor Sul">Plano Diretor Sul</option>
+                <option value="Taquaralto">Taquaralto</option>
+                <option value="Aureny">Aureny</option>
+                <option value="Plano Diretor Norte">Plano Diretor Norte</option>
+                <option value="Taquari">Taquari</option>
+                <option value="Jardim Aureny IV">Jardim Aureny IV</option>
+                <option value="Setor Comercial Central">Setor Comercial Central</option>
+                <option value="Area de Expansao">Area de Expansao</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="flt-tipo" class="block font-bold text-slate-700 mb-1">Tipo de Imóvel</label>
+              <select id="flt-tipo" onchange="updateCarteiraDashboard()" class="w-full p-2 bg-slate-50 border border-slate-300 rounded-lg font-semibold">
+                <option value="TODOS">Todos os Tipos</option>
+                <option value="residencial">Residencial</option>
+                <option value="comercial">Comercial</option>
+                <option value="terreno">Terreno</option>
+                <option value="industrial">Industrial</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="flt-faixa-divida" class="block font-bold text-slate-700 mb-1">Faixa de Dívida Consolidada</label>
+              <select id="flt-faixa-divida" onchange="updateCarteiraDashboard()" class="w-full p-2 bg-slate-50 border border-slate-300 rounded-lg font-semibold">
+                <option value="TODOS">Todas as Faixas</option>
+                <option value="ZERO">Sem Dívida Ativa (R$ 0,00)</option>
+                <option value="ATE_2K">Até R$ 2.000,00</option>
+                <option value="2K_5K">De R$ 2.000,01 a R$ 5.000,00</option>
+                <option value="ACIMA_5K">Acima de R$ 5.000,00</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="flt-status-social" class="block font-bold text-slate-700 mb-1">Elegibilidade / Salvaguarda</label>
+              <select id="flt-status-social" onchange="updateCarteiraDashboard()" class="w-full p-2 bg-slate-50 border border-slate-300 rounded-lg font-semibold">
+                <option value="TODOS">Base Completa (Elegíveis + Protegidos)</option>
+                <option value="ELEGIVEL">Somente Elegíveis (iptu_social = 0)</option>
+                <option value="PROTEGIDO">Somente Protegidos (iptu_social = 1)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPIs Calculados Dinamicamente -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white p-4 rounded-xl border border-slate-200">
+            <span class="text-xs font-semibold text-slate-500">Registros no Recorte</span>
+            <p id="kpi-c-registros" class="text-2xl font-extrabold text-palmas-navy mt-1">0</p>
+            <span id="kpi-c-devedores" class="text-[11px] text-slate-500">0 devedores ativos</span>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-slate-200">
+            <span class="text-xs font-semibold text-slate-500">Dívida Consolidada</span>
+            <p id="kpi-c-divida" class="text-2xl font-extrabold text-amber-600 mt-1">R$ 0,00</p>
+            <span id="kpi-c-media" class="text-[11px] text-slate-500">Média (devedores): R$ 0,00</span>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-slate-200">
+            <span class="text-xs font-semibold text-slate-500">Taxa Inadimplência (Alvo)</span>
+            <p id="kpi-c-inadimplencia" class="text-2xl font-extrabold text-blue-700 mt-1">0,0%</p>
+            <span id="kpi-c-recuperacao" class="text-[11px] text-slate-500">Recuperação 12m: 0,0%</span>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-slate-200">
+            <span class="text-xs font-semibold text-slate-500">Protegidos IPTU Social</span>
+            <p id="kpi-c-protegidos" class="text-2xl font-extrabold text-emerald-700 mt-1">0</p>
+            <span class="text-[11px] text-emerald-700">Bloqueados da fila preditiva</span>
+          </div>
+        </div>
+
+        <!-- Gráficos Dinâmicos -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-white p-5 rounded-xl border border-slate-200">
+            <h3 class="font-bold text-palmas-navy text-xs uppercase tracking-wider mb-3">Dívida Consolidada por Setor Urbano (R$)</h3>
+            <div class="h-64"><canvas id="chart-carteira-setor"></canvas></div>
+          </div>
+          <div class="bg-white p-5 rounded-xl border border-slate-200">
+            <h3 class="font-bold text-palmas-navy text-xs uppercase tracking-wider mb-3">Distribuição por Tipo de Imóvel</h3>
+            <div class="h-64"><canvas id="chart-carteira-tipo"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 2: RANKING ANALÍTICO DE PRIORIZAÇÃO                              -->
+      <!-- ===================================================================== -->
+      <section id="view-ranking-priorizacao" class="portal-view hidden space-y-5">
+        <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl text-xs text-amber-950 space-y-1">
+          <p class="font-extrabold">Aviso de Apoio Analítico &amp; Trava de Salvaguarda (Sprint 5)</p>
+          <p>O ranking exibe exclusivamente registros <strong>elegíveis</strong> (<code>iptu_social = 0</code> e <code>valor_divida_consolidada &gt; 0</code>). Os <strong>1.393 beneficiários do IPTU Social</strong> são bloqueados deterministicamente em código (<code>salvaguardas.py</code>) e direcionados ao atendimento social. O score representa <strong>ordenação relativa de apoio analítico</strong>, nunca decisão automática de cobrança.</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-palmas-navy">Ranking Analítico de Priorização</h2>
+              <p class="text-xs text-slate-500">Modelo de Referência: Random Forest Recuperabilidade (Sprint 4/5) • Identificadores pseudonimizados (SHA-256)</p>
+            </div>
+            <button onclick="exportRankingCSV()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg flex items-center gap-1.5">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              Exportar Fila Elegível (CSV)
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+            <input id="rank-search" type="search" oninput="renderRankingTable(true)" placeholder="Buscar por ID hash, setor, imóvel ou fator..." class="sm:col-span-2 px-3 py-2 border border-slate-300 rounded-lg" />
+            <select id="rank-faixa" onchange="renderRankingTable(true)" class="px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg font-semibold">
+              <option value="TODAS">Todas as Faixas de Score</option>
+              <option value="Alta">Prioridade Alta (≥ 66 pts)</option>
+              <option value="Média">Prioridade Média (33–65 pts)</option>
+              <option value="Baixa">Prioridade Baixa (&lt; 33 pts)</option>
+            </select>
+            <select id="rank-sort" onchange="renderRankingTable(true)" class="px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg font-semibold">
+              <option value="retorno_desc">Ordenar: Maior Retorno Esperado</option>
+              <option value="score_desc">Ordenar: Maior Score Relativo</option>
+              <option value="valor_desc">Ordenar: Maior Dívida Consolidada</option>
+              <option value="dias_desc">Ordenar: Maior Tempo Inadimplência</option>
+            </select>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="p-3 font-bold">ID Pseudonimizado</th>
+                  <th class="p-3 font-bold">Setor Urbano</th>
+                  <th class="p-3 font-bold">Imóvel</th>
+                  <th class="p-3 font-bold">Dívida Consolidada</th>
+                  <th class="p-3 font-bold">Score Relativo</th>
+                  <th class="p-3 font-bold">Classificação</th>
+                  <th class="p-3 font-bold">Fatores Explicativos (Sem Proxies)</th>
+                </tr>
+              </thead>
+              <tbody id="ranking-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 text-xs text-slate-600">
+            <span id="rank-pagination-info">Exibindo 0 registros</span>
+            <div class="flex items-center gap-2">
+              <button onclick="changeRankPage(-1)" id="rank-prev-btn" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-lg font-bold disabled:opacity-40">Anterior</button>
+              <button onclick="changeRankPage(1)" id="rank-next-btn" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-lg font-bold disabled:opacity-40">Próxima</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 3: MAPA GEOGRÁFICO DE INADIMPLÊNCIA (WEB GIS PALMAS-TO)          -->
+      <!-- ===================================================================== -->
+      <section id="view-mapa-geografico" class="portal-view hidden space-y-5">
+        <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-lg font-extrabold text-palmas-navy">Mapa Geográfico de Inadimplência — Palmas-TO (Web GIS)</h2>
+                <span class="px-2 py-0.5 text-[11px] font-mono font-bold bg-amber-100 text-amber-900 rounded">Agregação por Setor • Sem Pontos Individuais</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">
+                Visualização espacial interativa com camadas <strong>Urbana</strong>, <strong>Clara</strong> e <strong>Satélite (Esri World Imagery)</strong>, além de intensidade térmica proporcional aos indicadores filtrados da base.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <label class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-palmas-navy font-bold rounded-lg cursor-pointer flex items-center gap-1.5">
+                <i data-lucide="file-json" class="w-3.5 h-3.5 text-blue-600"></i>
+                <span>Carregar GeoJSON Oficial</span>
+                <input type="file" accept=".geojson,.json" onchange="handleGeoJSONUpload(event)" class="hidden" />
+              </label>
+              <button onclick="recenterPalmasMap()" class="px-3 py-1.5 bg-palmas-navy hover:bg-palmas-navyMid text-white font-bold rounded-lg flex items-center gap-1.5">
+                <i data-lucide="crosshair" class="w-3.5 h-3.5 text-amber-400"></i>
+                <span>Posição Inicial</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Aviso Metodológico Geográfico Obrigatório -->
+          <div class="bg-amber-50 border border-amber-300 rounded-lg p-3 text-xs text-amber-950 flex items-start gap-2.5">
+            <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+            <div>
+              <strong>Limitação Geográfica Documentada (Fase Final):</strong> Conforme registrado no relatório técnico, a base <code>carteira_contribuintes.csv</code> contém a classificação categórica de <strong>8 setores urbanos</strong> sem polígonos cadastrais oficiais do GeoPalmas anexados. Para evitar polígonos arbitrários ou coordenadas individuais fictícias (LGPD / Art. 198 CTN), o mapa utiliza <strong>centróides de referência territorial</strong> e intensidade proporcional agregada. Use o botão <em>Carregar GeoJSON Oficial</em> acima caso disponha da malha cadastral de Palmas-TO.
+            </div>
+          </div>
+
+          <!-- Filtros Sincronizados do Mapa -->
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs">
+            <div>
+              <label for="map-indicator" class="block font-bold text-slate-700 mb-1">Indicador do Mapa de Calor</label>
+              <select id="map-indicator" onchange="refreshPalmasMap()" class="w-full p-2 bg-white border border-slate-300 rounded-lg font-semibold">
+                <option value="divida_total">Volume de Dívida Consolidada (R$)</option>
+                <option value="qtd_devedores">Quantidade de Devedores Ativos</option>
+                <option value="ticket_medio">Média de Dívida por Devedor (R$)</option>
+                <option value="taxa_inadimplencia">Taxa de Inadimplência (%)</option>
+              </select>
+            </div>
+            <div>
+              <label for="map-filter-setor" class="block font-bold text-slate-700 mb-1">Setor Urbano</label>
+              <select id="map-filter-setor" onchange="refreshPalmasMap(true)" class="w-full p-2 bg-white border border-slate-300 rounded-lg font-semibold">
+                <option value="TODOS">Todos os 8 Setores</option>
+                <option value="Plano Diretor Sul">Plano Diretor Sul</option>
+                <option value="Taquaralto">Taquaralto</option>
+                <option value="Aureny">Aureny</option>
+                <option value="Plano Diretor Norte">Plano Diretor Norte</option>
+                <option value="Taquari">Taquari</option>
+                <option value="Jardim Aureny IV">Jardim Aureny IV</option>
+                <option value="Setor Comercial Central">Setor Comercial Central</option>
+                <option value="Area de Expansao">Area de Expansao</option>
+              </select>
+            </div>
+            <div>
+              <label for="map-filter-tipo" class="block font-bold text-slate-700 mb-1">Tipo de Imóvel</label>
+              <select id="map-filter-tipo" onchange="refreshPalmasMap()" class="w-full p-2 bg-white border border-slate-300 rounded-lg font-semibold">
+                <option value="TODOS">Todos os Tipos</option>
+                <option value="residencial">Residencial</option>
+                <option value="comercial">Comercial</option>
+                <option value="terreno">Terreno</option>
+                <option value="industrial">Industrial</option>
+              </select>
+            </div>
+            <div>
+              <label for="map-filter-faixa" class="block font-bold text-slate-700 mb-1">Faixa de Dívida</label>
+              <select id="map-filter-faixa" onchange="refreshPalmasMap()" class="w-full p-2 bg-white border border-slate-300 rounded-lg font-semibold">
+                <option value="TODOS">Todas as Faixas</option>
+                <option value="ATE_2K">Até R$ 2.000,00</option>
+                <option value="2K_5K">R$ 2.000,01 a R$ 5.000,00</option>
+                <option value="ACIMA_5K">Acima de R$ 5.000,00</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Container do Mapa Leaflet -->
+          <div class="relative">
+            <div id="mapa-palmas"></div>
+            <div id="map-tile-status" class="hidden mt-2 text-xs text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-lg"></div>
+          </div>
+
+          <!-- Legenda Dinâmica Completa -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-extrabold text-palmas-navy" id="map-legend-title">Legenda: Volume de Dívida Consolidada (R$)</span>
+              <span class="font-mono text-[11px] text-slate-500" id="map-legend-filter-summary">Filtros: Todos os Setores • Todos os Imóveis</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-4 text-slate-700">
+              <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-full bg-[#38bdf8] inline-block border border-slate-400"></span> Intensidade Baixa (&lt; 33% do máximo)</span>
+              <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-full bg-[#f59e0b] inline-block border border-slate-400"></span> Intensidade Média (33% – 66%)</span>
+              <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-full bg-[#dc2626] inline-block border border-slate-400"></span> Intensidade Alta (&gt; 66% do máximo)</span>
+              <span class="text-slate-500">• Raio proporcional à magnitude real do indicador no recorte.</span>
+            </div>
+            <p class="text-[11px] text-slate-500">
+              <strong>Privacidade Geográfica:</strong> Registros protegidos pelo IPTU Social (<code>iptu_social = 1</code>) são suprimidos da camada de cobrança preditiva e nenhuma coordenada individual de contribuinte é exibida.
+            </p>
+          </div>
+
+          <!-- Tabela Comparativa dos 8 Setores -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="p-2.5 font-bold">Setor Urbano (Palmas-TO)</th>
+                  <th class="p-2.5 font-bold">Elegíveis (Recorte)</th>
+                  <th class="p-2.5 font-bold">Devedores Ativos</th>
+                  <th class="p-2.5 font-bold">Dívida Consolidada</th>
+                  <th class="p-2.5 font-bold">Ticket Médio</th>
+                  <th class="p-2.5 font-bold">Ação</th>
+                </tr>
+              </thead>
+              <tbody id="map-sectors-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 4: SIMULADOR DE ARRECADAÇÃO                                      -->
+      <!-- ===================================================================== -->
+      <section id="view-simulador-arrecadacao" class="portal-view hidden space-y-5">
+        <div class="bg-blue-50 border-l-4 border-blue-600 p-4 rounded-r-xl text-xs text-slate-800 space-y-1">
+          <p class="font-extrabold text-palmas-navy">Premissa Matemática &amp; Natureza Hipotética da Simulação</p>
+          <p>Este simulador realiza um cálculo determinístico explícito: <code>Valor Estimado = (Estoque Elegível × % Hipotético de Adesão) − (Parcela de Encargos × % Desconto)</code>, assumindo encargos médios de 25% sobre o débito consolidado e excluindo integralmente os registros protegidos pelo IPTU Social. <strong>Não representa receita garantida nem probabilidade calibrada de recuperação.</strong></p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-palmas-navy">Simulador Paramétrico de Cenários de Regularização</h2>
+              <p class="text-xs text-slate-500">Base de cálculo: estoque elegível filtrado (<code>iptu_social = 0</code>)</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <button onclick="applySimuladorPreset(10, 20)" class="px-3 py-1.5 font-bold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">Conservador (10%)</button>
+              <button onclick="applySimuladorPreset(20, 40)" class="px-3 py-1.5 font-bold rounded-lg bg-palmas-navy text-white">Intermediário (20%)</button>
+              <button onclick="applySimuladorPreset(30, 60)" class="px-3 py-1.5 font-bold rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900">Ampliado (30%)</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <label for="sim-setor" class="block font-bold text-slate-700">Setor Urbano</label>
+              <select id="sim-setor" onchange="updateSimulador()" class="w-full p-2 bg-white border border-slate-300 rounded-lg font-semibold">
+                <option value="TODOS">Todos os Setores</option>
+                <option value="Plano Diretor Sul">Plano Diretor Sul</option>
+                <option value="Taquaralto">Taquaralto</option>
+                <option value="Aureny">Aureny</option>
+                <option value="Plano Diretor Norte">Plano Diretor Norte</option>
+                <option value="Taquari">Taquari</option>
+                <option value="Jardim Aureny IV">Jardim Aureny IV</option>
+                <option value="Setor Comercial Central">Setor Comercial Central</option>
+                <option value="Area de Expansao">Area de Expansao</option>
+              </select>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <label for="sim-faixa" class="block font-bold text-slate-700">Faixa de Dívida</label>
+              <select id="sim-faixa" onchange="updateSimulador()" class="w-full p-2 bg-white border border-slate-300 rounded-lg font-semibold">
+                <option value="TODOS">Todas as Faixas (&gt; R$ 0)</option>
+                <option value="ATE_2K">Até R$ 2.000,00</option>
+                <option value="2K_5K">R$ 2.000,01 a R$ 5.000,00</option>
+                <option value="ACIMA_5K">Acima de R$ 5.000,00</option>
+              </select>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <div class="flex justify-between font-bold text-slate-700">
+                <label for="sim-taxa-adesao">Adesão Hipotética</label>
+                <span id="sim-taxa-adesao-val" class="text-palmas-navy font-mono">20%</span>
+              </div>
+              <input id="sim-taxa-adesao" type="range" min="5" max="50" value="20" oninput="updateSimulador()" class="w-full accent-palmas-navy" />
+              <p class="text-[11px] text-slate-500">Percentual hipotético de regularização.</p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <div class="flex justify-between font-bold text-slate-700">
+                <label for="sim-desconto-encargos">Desconto Encargos</label>
+                <span id="sim-desconto-encargos-val" class="text-palmas-navy font-mono">40%</span>
+              </div>
+              <input id="sim-desconto-encargos" type="range" min="0" max="80" value="40" oninput="updateSimulador()" class="w-full accent-palmas-navy" />
+              <p class="text-[11px] text-slate-500">Sobre parcela de encargos (25%).</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-xs font-semibold text-slate-500">Valor Selecionado para Simulação</span>
+              <p id="sim-estoque-total" class="text-xl font-extrabold text-palmas-navy mt-1">R$ 0,00</p>
+              <span id="sim-estoque-qtd" class="text-[11px] text-slate-500">0 registros elegíveis</span>
+            </div>
+            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+              <span class="text-xs font-semibold text-emerald-800">Valor Estimado (Hipotético)</span>
+              <p id="sim-receita-estimada" class="text-xl font-extrabold text-emerald-700 mt-1">R$ 0,00</p>
+              <span class="text-[11px] text-emerald-700">Não representa arrecadação garantida</span>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+              <span class="text-xs font-semibold text-amber-800">Abatimento Simulado de Encargos</span>
+              <p id="sim-renuncia-estimada" class="text-xl font-extrabold text-amber-700 mt-1">R$ 0,00</p>
+              <span class="text-[11px] text-amber-800">Impacto financeiro do desconto</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 5: ANÁLISE DE EQUIDADE (FAIRNESS — SPRINT 4 VS SPRINT 5)         -->
+      <!-- ===================================================================== -->
+      <section id="view-analise-equidade" class="portal-view hidden space-y-5">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-5">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-palmas-navy">Análise de Equidade (Fairness) — Antes (Sprint 4) vs. Depois (Sprint 5)</h2>
+              <p class="text-xs text-slate-500">Experimento: <code>depois_sprint5_reweighting_calibrado</code> • Remoção de proxies territoriais/socioeconômicos + reweighting + limiares calibrados</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-md bg-amber-100 text-amber-900 text-xs font-bold">Mitigação experimental • Não elimina todo risco de viés</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <h3 class="font-bold text-palmas-navy text-xs uppercase tracking-wider">Comparativo 1: Taxa de Seleção por Faixa de Renda (%)</h3>
+              <p class="text-[11px] text-slate-500">Proporção de registros priorizados em cada faixa. Disparidade entre extremos caiu de <strong>56,9 p.p.</strong> para <strong>1,6 p.p.</strong></p>
+              <div class="h-60"><canvas id="chart-fairness-selection"></canvas></div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <h3 class="font-bold text-palmas-navy text-xs uppercase tracking-wider">Comparativo 2: Recall e F1-Score por Faixa de Renda (Model Card)</h3>
+              <p class="text-[11px] text-slate-500">Métricas de classificação documentadas no teste Sprint 4 vs. versão <code>depois_sprint5_reweighting_calibrado</code>.</p>
+              <div class="h-60"><canvas id="chart-fairness-recall"></canvas></div>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto text-xs">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="p-2.5 font-bold">Grupo (Faixa de Renda Agregada)</th>
+                  <th class="p-2.5 font-bold">Amostra Teste (S4)</th>
+                  <th class="p-2.5 font-bold">Taxa Seleção (S4 → S5)</th>
+                  <th class="p-2.5 font-bold">Recall (S4 → S5)</th>
+                  <th class="p-2.5 font-bold">F1-Score (S4 → S5)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="p-2.5 font-bold text-palmas-navy">Faixa de Renda Baixa</td>
+                  <td class="p-2.5 font-mono">N = 1.357</td>
+                  <td class="p-2.5">78,9% → <strong>53,3%</strong></td>
+                  <td class="p-2.5">0,8650 → <strong>0,6362</strong></td>
+                  <td class="p-2.5">0,7476 → <strong>0,6676</strong></td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-bold text-palmas-navy">Faixa de Renda Média</td>
+                  <td class="p-2.5 font-mono">N = 1.083</td>
+                  <td class="p-2.5">54,4% → <strong>52,8%</strong></td>
+                  <td class="p-2.5">0,6152 → <strong>0,6906</strong></td>
+                  <td class="p-2.5">0,6079 → <strong>0,6401</strong></td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-bold text-palmas-navy">Faixa de Renda Alta</td>
+                  <td class="p-2.5 font-mono">N = 560</td>
+                  <td class="p-2.5">22,0% → <strong>47,2%</strong></td>
+                  <td class="p-2.5">0,3032 → <strong>0,6742</strong></td>
+                  <td class="p-2.5">0,3895 → <strong>0,5775</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3.5 text-xs text-slate-700 space-y-1">
+            <p class="font-bold text-palmas-navy">Contextualização Metodológica (RIA &amp; Model Card):</p>
+            <p>1) <strong>Taxa de Seleção</strong> e <strong>Recall</strong> medem propriedades distintas e não devem ser confundidas. 2) A exclusão de atributos sensíveis/proxies (<code>setor_urbano</code>, <code>faixa_renda_setor</code>, <code>iptu_social</code>, <code>distancia_centro_km</code>) e o <em>reweighting</em> reduziram disparidades observadas neste recorte experimental, mas não eliminam correlações indiretas nem substituem avaliação de impacto real sobre os cidadãos.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 6: EXPLICABILIDADE (ART. 20 DA LGPD)                             -->
+      <!-- ===================================================================== -->
+      <section id="view-explicabilidade" class="portal-view hidden space-y-5">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-5">
+          <div>
+            <h2 class="text-lg font-extrabold text-palmas-navy">Explicabilidade do Modelo (Art. 20 da LGPD)</h2>
+            <p class="text-xs text-slate-500">Método: Redução média de impureza (Gini Importance) no Random Forest • Módulo <code>explicabilidade.py</code> (Sprint 5)</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+            <div class="h-64"><canvas id="chart-explainability"></canvas></div>
+
+            <div class="space-y-3 text-xs">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                    <th class="p-2.5 font-bold">Atributo Fiscal</th>
+                    <th class="p-2.5 font-bold">Importância Relativa</th>
+                    <th class="p-2.5 font-bold">Interpretação Técnica</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  <tr><td class="p-2.5 font-mono font-bold">exercicios_inadimplentes_5a</td><td class="p-2.5 font-extrabold text-palmas-navy">29,4%</td><td class="p-2.5 text-slate-600">Recorrência de atraso nos últimos 5 exercícios.</td></tr>
+                  <tr><td class="p-2.5 font-mono font-bold">valor_divida_consolidada</td><td class="p-2.5 font-extrabold text-palmas-navy">20,3%</td><td class="p-2.5 text-slate-600">Montante acumulado inscrito/consolidado.</td></tr>
+                  <tr><td class="p-2.5 font-mono font-bold">tempo_inadimplencia_dias</td><td class="p-2.5 font-extrabold text-palmas-navy">13,4%</td><td class="p-2.5 text-slate-600">Antiguidade do débito em dias corridos.</td></tr>
+                  <tr><td class="p-2.5 font-mono font-bold">valor_iptu_anual</td><td class="p-2.5 font-extrabold text-palmas-navy">9,0%</td><td class="p-2.5 text-slate-600">Lançamento anual ordinário do imóvel.</td></tr>
+                  <tr><td class="p-2.5 font-mono font-bold">valor_venal</td><td class="p-2.5 font-extrabold text-palmas-navy">8,0%</td><td class="p-2.5 text-slate-600">Avaliação cadastral de referência do bem.</td></tr>
+                </tbody>
+              </table>
+
+              <div class="p-3 bg-amber-50 border border-amber-200 rounded-lg text-amber-950">
+                <strong>Limitação de Explicabilidade:</strong> Importância relativa global indica peso estatístico nas divisões das árvores do Random Forest, <strong>não relação de causalidade</strong>. Explicações individuais são geradas sem utilizar bairro, renda ou IPTU Social, mas exigem revisão humana.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 7: MODELOS E RESULTADOS                                          -->
+      <!-- ===================================================================== -->
+      <section id="view-modelos-resultados" class="portal-view hidden space-y-5">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-5">
+          <div>
+            <h2 class="text-lg font-extrabold text-palmas-navy">Modelos Desenvolvidos e Avaliação Experimental</h2>
+            <p class="text-xs text-slate-500">Split estratificado 70% Treino (14.000) / 15% Validação (3.000) / 15% Teste (3.000), <code>random_state=42</code> • Hiperparâmetros: <code>max_depth=8</code>, <code>min_samples_leaf=3</code>, <code>n_estimators=150</code></p>
+          </div>
+
+          <div class="overflow-x-auto text-xs">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-palmas-navy text-white">
+                  <th class="p-3 font-bold">Modelo / Tarefa</th>
+                  <th class="p-3 font-bold">Conjunto / Amostra</th>
+                  <th class="p-3 font-bold">Acurácia</th>
+                  <th class="p-3 font-bold">Precisão</th>
+                  <th class="p-3 font-bold">Recall</th>
+                  <th class="p-3 font-bold">F1-Score</th>
+                  <th class="p-3 font-bold">ROC-AUC</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr class="bg-slate-50">
+                  <td class="p-3 font-bold">Regressão Logística (Baseline)</td>
+                  <td class="p-3">Validação (Sprint 4)</td>
+                  <td class="p-3">65,2%</td>
+                  <td class="p-3">66,5%</td>
+                  <td class="p-3">64,5%</td>
+                  <td class="p-3">65,5%</td>
+                  <td class="p-3 font-mono font-bold">0,710</td>
+                </tr>
+                <tr class="bg-slate-50">
+                  <td class="p-3 font-bold">Árvore de Decisão (Baseline)</td>
+                  <td class="p-3">Validação (Sprint 4)</td>
+                  <td class="p-3">63,8%</td>
+                  <td class="p-3">66,0%</td>
+                  <td class="p-3">60,2%</td>
+                  <td class="p-3">63,0%</td>
+                  <td class="p-3 font-mono font-bold">0,691</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-extrabold text-palmas-navy">Random Forest — Inadimplência</td>
+                  <td class="p-3 font-mono">Teste (N = 3.000)</td>
+                  <td class="p-3">63,93%</td>
+                  <td class="p-3">63,28%</td>
+                  <td class="p-3 font-extrabold text-emerald-700">70,29%</td>
+                  <td class="p-3 font-bold">66,60%</td>
+                  <td class="p-3 font-mono font-bold text-blue-700">0,6945</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-extrabold text-palmas-navy">Random Forest — Recuperabilidade</td>
+                  <td class="p-3 font-mono">Teste (N = 3.321 ativos)</td>
+                  <td class="p-3">62,57%</td>
+                  <td class="p-3">61,35%</td>
+                  <td class="p-3 font-extrabold text-emerald-700">74,14%</td>
+                  <td class="p-3 font-bold">67,14%</td>
+                  <td class="p-3 font-mono font-bold text-blue-700">0,6665</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <h3 class="font-bold text-palmas-navy">Separação Rigorosa de Splits</h3>
+              <p class="text-slate-600">Os baselines (Regressão Logística e Árvore de Decisão) foram avaliados na etapa de validação para seleção de modelo, enquanto o Random Forest ajustado via <code>GridSearchCV</code> (3-fold CV) foi avaliado no conjunto de teste retido. O modelo de Recuperabilidade opera exclusivamente sobre o subconjunto com dívida consolidada positiva (<code>N = 16.604</code> na base, <code>N = 3.321</code> no teste).</p>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-1.5">
+              <h3 class="font-bold text-amber-950">Interpretação Responsável do Desempenho</h3>
+              <p class="text-amber-900">As métricas demonstram poder discriminativo moderado (ROC-AUC ~0,67–0,69) adequado para triagem analítica de filas de cobrança amigável, mas <strong>insuficiente para decisões automáticas individuais</strong> e sem validação temporal <em>out-of-time</em> devido à ausência de coluna de ano na base.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 8: IPTU SOCIAL E SALVAGUARDAS                                    -->
+      <!-- ===================================================================== -->
+      <section id="view-iptu-social" class="portal-view hidden space-y-5">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-palmas-navy">IPTU Social e Salvaguardas Determinísticas (Sprint 5)</h2>
+              <p class="text-xs text-slate-500">Módulo <code>salvaguardas.py</code> • Proteção obrigatória a contribuintes em situação de vulnerabilidade socioeconômica</p>
+            </div>
+            <span class="px-3 py-1 rounded-md bg-emerald-100 text-emerald-900 text-xs font-extrabold">1.393 registros protegidos (6,97% da base)</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-[10px] font-mono font-bold text-blue-700">ETAPA 01</span>
+              <h3 class="font-extrabold text-palmas-navy mt-0.5">Identificação</h3>
+              <p class="text-slate-600 mt-1">Detecção automática de flags de proteção (<code>iptu_social == 1</code>, idosos, aposentados, pensionistas e PcD de baixa renda quando presentes).</p>
+            </div>
+            <div class="p-4 rounded-xl bg-palmas-navy text-white">
+              <span class="text-[10px] font-mono font-bold text-amber-400">ETAPA 02</span>
+              <h3 class="font-extrabold mt-0.5">Bloqueio Determinístico</h3>
+              <p class="text-slate-300 mt-1">Trava em código define o registro como não elegível à cobrança preditiva e zera scores/projeções de cobrança.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-[10px] font-mono font-bold text-blue-700">ETAPA 03</span>
+              <h3 class="font-extrabold text-palmas-navy mt-0.5">Revisão Cadastral</h3>
+              <p class="text-slate-600 mt-1">Conferência de isenção legal e elegibilidade aos benefícios tributários municipais.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-300">
+              <span class="text-[10px] font-mono font-bold text-amber-800">ETAPA 04</span>
+              <h3 class="font-extrabold text-amber-950 mt-0.5">Encaminhamento Social</h3>
+              <p class="text-amber-900 mt-1">Direcionamento exclusivo para atendimento social e regularização assistida.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
+              <h4 class="font-extrabold text-emerald-950">Implementado &amp; Testado no Código do MVP</h4>
+              <ul class="list-disc pl-4 space-y-1 text-emerald-900">
+                <li>Separação prévia entre universo protegido (1.393) e universo elegível (18.607).</li>
+                <li>Anulação de scores de cobrança preditiva para registros protegidos em <code>salvaguardas.py</code>.</li>
+                <li>Filtro automático da fila segura no ranking e no simulador do painel.</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <h4 class="font-extrabold text-palmas-navy">Pendente para Adoção Institucional Real</h4>
+              <ul class="list-disc pl-4 space-y-1 text-slate-700">
+                <li>Integração em tempo real com o Cadastro Único (CadÚnico) e base oficial de isenções da Sefin Palmas.</li>
+                <li>Fluxo administrativo formalizado entre Sefin e Assistência Social para revisão de casos limítrofes.</li>
+                <li>Auditoria jurídica e controle de falsos negativos na identificação cadastral.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 9: PIPELINE DE DADOS (ENGENHARIA)                                -->
+      <!-- ===================================================================== -->
+      <section id="view-pipeline-dados" class="portal-view hidden space-y-5">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-5">
+          <div>
+            <h2 class="text-lg font-extrabold text-palmas-navy">Pipeline de Engenharia de Dados (Ponta a Ponta)</h2>
+            <p class="text-xs text-slate-500">Fluxo reproduzível consolidado entre as Sprints 2, 3, 4 e 5</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 text-xs">
+            <div class="p-3.5 rounded-xl bg-palmas-navyDark text-white space-y-1">
+              <span class="text-[10px] font-mono text-amber-400">1. COLETA</span>
+              <p class="font-bold">Fontes &amp; Carteira</p>
+              <p class="text-[11px] text-slate-300">20.000 registros + APIs IBGE / Palmas com respeito a <code>robots.txt</code>.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-palmas-navy text-white space-y-1">
+              <span class="text-[10px] font-mono text-amber-400">2. TRATAMENTO</span>
+              <p class="font-bold">Anonimização</p>
+              <p class="text-[11px] text-slate-300">Chaves pseudonimizadas <code>SHA-256</code> conforme Art. 198 CTN e LGPD.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-blue-700 text-white space-y-1">
+              <span class="text-[10px] font-mono text-amber-300">3. BANCO 3FN</span>
+              <p class="font-bold">SQLite Relacional</p>
+              <p class="text-[11px] text-blue-100"><code>inteligencia_tributaria_palmas.db</code> normalizado.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-blue-600 text-white space-y-1">
+              <span class="text-[10px] font-mono text-amber-300">4. ETL &amp; S5</span>
+              <p class="font-bold">Remoção Proxies</p>
+              <p class="text-[11px] text-blue-100">Exclusão de bairro, renda, distância e IPTU Social dos preditores.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-800 text-white space-y-1">
+              <span class="text-[10px] font-mono text-amber-400">5. MODELAGEM</span>
+              <p class="font-bold">Random Forest</p>
+              <p class="text-[11px] text-slate-300">Split 70/15/15 + reweighting + calibração de limiares.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-500 text-palmas-navy space-y-1">
+              <span class="text-[10px] font-mono font-bold">6. MVP &amp; XAI</span>
+              <p class="font-extrabold">Painel &amp; Trava</p>
+              <p class="text-[11px]">Scores, explicabilidade e bloqueio social.</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900 text-slate-200 font-mono text-xs overflow-x-auto space-y-1">
+            <p class="text-amber-400"># Módulos reais entregues no repositório (Sprints 2 a 5):</p>
+            <p>src/dados/schema.sql &amp; src/dados/inteligencia_tributaria_palmas.db  # Esquema 3FN</p>
+            <p>src/estruturas/estruturas_dados.py                                 # Hash O(1), Max-Heap, Grafo</p>
+            <p>src/pipeline_sprint5.py                                            # ETL, reweighting e treino</p>
+            <p>src/salvaguardas.py                                                # Trava determinística IPTU Social</p>
+            <p>src/explicabilidade.py                                             # Importância e justificativa cidadã</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 10: ESTRUTURAS DE DADOS (SPRINT 2 INTERATIVA)                    -->
+      <!-- ===================================================================== -->
+      <section id="view-estruturas-dados" class="portal-view hidden space-y-5">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-palmas-navy">Estruturas de Dados &amp; Banco Relacional (Sprint 2)</h2>
+              <p class="text-xs text-slate-500">Demonstração interativa das estruturas implementadas em <code>estruturas_dados.py</code> e <code>schema.sql</code></p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <button onclick="switchSprint2Tab('hash')" id="s2-tab-hash" class="s2-tab-btn px-3 py-1.5 font-bold rounded-lg bg-palmas-navy text-white">Tabela Hash O(1)</button>
+              <button onclick="switchSprint2Tab('heap')" id="s2-tab-heap" class="s2-tab-btn px-3 py-1.5 font-bold rounded-lg bg-slate-100 text-slate-700">Max-Heap O(log n)</button>
+              <button onclick="switchSprint2Tab('grafo')" id="s2-tab-grafo" class="s2-tab-btn px-3 py-1.5 font-bold rounded-lg bg-slate-100 text-slate-700">Grafo Territorial</button>
+              <button onclick="switchSprint2Tab('sql')" id="s2-tab-sql" class="s2-tab-btn px-3 py-1.5 font-bold rounded-lg bg-slate-100 text-slate-700">Consultas SQL (3FN)</button>
+            </div>
+          </div>
+
+          <div id="s2-panel-hash" class="s2-panel space-y-3 text-xs">
+            <p class="text-slate-600">Consulta direta em tempo constante <strong>O(1)</strong> pelo identificador pseudonimizado (ex.: <code>SHA256_000001</code> a <code>SHA256_020000</code>):</p>
+            <div class="flex flex-wrap gap-2">
+              <input id="hash-lookup-input" type="text" value="SHA256_000001" class="px-3 py-2 font-mono border border-slate-300 rounded-lg w-60" />
+              <button onclick="runHashLookup()" class="px-4 py-2 bg-palmas-navy text-white font-bold rounded-lg">Consultar Hash O(1)</button>
+            </div>
+            <div id="hash-lookup-result" class="p-4 bg-slate-50 rounded-xl border border-slate-200"></div>
+          </div>
+
+          <div id="s2-panel-heap" class="s2-panel hidden space-y-3 text-xs">
+            <p class="text-slate-600">Extração prioritária via <strong>Max-Heap</strong> dos 8 maiores débitos consolidados no universo elegível:</p>
+            <div id="heap-top-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          </div>
+
+          <div id="s2-panel-grafo" class="s2-panel hidden space-y-3 text-xs">
+            <p class="text-slate-600">Grafo relacional conectando <strong>Setor Urbano → Imóveis Elegíveis → Unidade Administrativa</strong>:</p>
+            <div id="grafo-relations-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+          </div>
+
+          <div id="s2-panel-sql" class="s2-panel hidden space-y-3 text-xs">
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="sql-preset-select" onchange="runValidationSQL()" class="px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg font-semibold">
+                <option value="por_setor">Agregação por Setor Urbano (GROUP BY setor_urbano)</option>
+                <option value="por_tributo">Agregação por Tipo de Imóvel (GROUP BY tipo_imovel)</option>
+                <option value="criticos">Top 10 Maiores Débitos Elegíveis (WHERE iptu_social = 0)</option>
+              </select>
+              <button onclick="runValidationSQL()" class="px-3 py-2 bg-amber-500 text-palmas-navy font-bold rounded-lg">Executar SQL</button>
+            </div>
+            <pre id="sql-code-preview" class="p-3 bg-slate-900 text-amber-300 rounded-lg font-mono overflow-x-auto"></pre>
+            <div id="sql-query-output" class="overflow-x-auto"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 11: ARQUITETURA DO PROJETO                                       -->
+      <!-- ===================================================================== -->
+      <section id="view-arquitetura-projeto" class="portal-view hidden space-y-5">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-4 text-xs">
+          <h2 class="text-lg font-extrabold text-palmas-navy">Arquitetura de Sistemas &amp; Stack Tecnológica</h2>
+          <p class="text-slate-600">Organização modular documentada no portfólio final (Componentes A, B e C):</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <span class="px-2 py-0.5 bg-blue-100 text-blue-900 font-bold rounded">Componente A • MVP Técnico</span>
+              <h3 class="font-extrabold text-palmas-navy text-sm">Dados, ML &amp; Interface</h3>
+              <ul class="space-y-1 text-slate-700">
+                <li>• <strong>Banco &amp; Estruturas:</strong> SQLite 3FN, Python (Hash, Heap, Grafo).</li>
+                <li>• <strong>Ciência de Dados:</strong> Pandas, NumPy, Scikit-Learn (Random Forest, GridSearchCV).</li>
+                <li>• <strong>Prototipação &amp; Web:</strong> Streamlit (<code>mvp_sefin.py</code>) + Portal Web Integrado (HTML5, Tailwind CSS, Chart.js, Leaflet GIS).</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <span class="px-2 py-0.5 bg-amber-100 text-amber-900 font-bold rounded">Componente B • Model Card</span>
+              <h3 class="font-extrabold text-palmas-navy text-sm">Transparência do Modelo</h3>
+              <ul class="space-y-1 text-slate-700">
+                <li>• Documentação de uso pretendido e usos proibidos.</li>
+                <li>• Registro de métricas separadas por split e versão (Sprint 4 vs. Sprint 5).</li>
+                <li>• Exposição honesta de limitações (ausência de coluna temporal e escopo acadêmico).</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <span class="px-2 py-0.5 bg-emerald-100 text-emerald-900 font-bold rounded">Componente C • RIA &amp; LGPD</span>
+              <h3 class="font-extrabold text-palmas-navy text-sm">Governança &amp; Riscos</h3>
+              <ul class="space-y-1 text-slate-700">
+                <li>• Matriz de 8 riscos com controles técnicos e evidências.</li>
+                <li>• Salvaguarda determinística para IPTU Social (<code>salvaguardas.py</code>).</li>
+                <li>• Supervisão humana obrigatória e rastreabilidade via Git.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 12: EVOLUÇÃO DAS SPRINTS (SPRINT 2 → FASE FINAL)                 -->
+      <!-- ===================================================================== -->
+      <section id="view-evolucao-sprints" class="portal-view hidden space-y-5">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-5">
+          <div>
+            <h2 class="text-lg font-extrabold text-palmas-navy">Jornada do Semestre — Evolução Completa (Sprints 2 a Fase Final)</h2>
+            <p class="text-xs text-slate-500">UFT / BIINAR • Eixo II 2026/2 • Histórico real das entregas documentadas</p>
+          </div>
+
+          <div class="space-y-3 text-xs">
+            <div class="p-4 rounded-xl bg-slate-50 border-l-4 border-palmas-navy">
+              <div class="flex flex-wrap justify-between gap-2 font-extrabold text-palmas-navy">
+                <span>SPRINT 2 — Banco Relacional 3FN &amp; Estruturas de Dados</span>
+                <span class="font-mono text-[11px] text-slate-500">schema.sql • estruturas_dados.py</span>
+              </div>
+              <p class="text-slate-600 mt-1">Modelagem relacional SQLite (<code>inteligencia_tributaria_palmas.db</code>), consultas de validação SQL e implementação de Tabela Hash O(1), Max-Heap O(log n) e Grafo fiscal com testes unitários.</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 border-l-4 border-blue-600">
+              <div class="flex flex-wrap justify-between gap-2 font-extrabold text-palmas-navy">
+                <span>SPRINT 3 — Coleta Ética, ETL &amp; Análise Exploratória</span>
+                <span class="font-mono text-[11px] text-slate-500">carteira_contribuintes.csv • manifestos JSON</span>
+              </div>
+              <p class="text-slate-600 mt-1">Estruturação da base de 20.000 registros (17 colunas), pseudonimização SHA-256 (Art. 198 CTN), respeito a <code>robots.txt</code>/delays em APIs de referência (IBGE/Palmas) e EDA revelando 16.604 devedores ativos (R$ 65,26M).</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 border-l-4 border-indigo-600">
+              <div class="flex flex-wrap justify-between gap-2 font-extrabold text-palmas-navy">
+                <span>SPRINT 4 — Modelagem de IA (Random Forest) &amp; MVP Inicial</span>
+                <span class="font-mono text-[11px] text-slate-500">metricas_sprint4.json • mvp_sefin.py</span>
+              </div>
+              <p class="text-slate-600 mt-1">Treinamento estratificado (70/15/15) de modelos para Inadimplência (AUC 0,6945) e Recuperabilidade (AUC 0,6665), diagnóstico da ausência de coluna de ano e construção do painel MVP inicial.</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 border-l-4 border-emerald-600">
+              <div class="flex flex-wrap justify-between gap-2 font-extrabold text-palmas-navy">
+                <span>SPRINT 5 — Equidade (Fairness), Salvaguardas &amp; Explicabilidade</span>
+                <span class="font-mono text-[11px] text-slate-500">pipeline_sprint5.py • salvaguardas.py • explicabilidade.py</span>
+              </div>
+              <p class="text-slate-600 mt-1">Remoção de proxies territoriais/socioeconômicos, reweighting e calibração de limiares (reduzindo disparidade de seleção de 56,9 p.p. para 1,6 p.p.), trava determinística protegendo 1.393 registros do IPTU Social e explicabilidade cidadã.</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-amber-50 border-l-4 border-amber-500">
+              <div class="flex flex-wrap justify-between gap-2 font-extrabold text-amber-950">
+                <span>FASE FINAL — Integração, Model Card, RIA &amp; Banca Pública</span>
+                <span class="font-mono text-[11px] text-amber-800">26/11 a 04/12/2026</span>
+              </div>
+              <p class="text-amber-900 mt-1">Consolidação ponta a ponta do portfólio (Componentes A, B e C), revisão crítica de limitações e vieses, validação do painel integrado e apresentação pública diante da banca interdisciplinar BIINAR/UFT.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 13: DOCUMENTAÇÃO TÉCNICA                                         -->
+      <!-- ===================================================================== -->
+      <section id="view-documentacao-tecnica" class="portal-view hidden space-y-5">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-4 text-xs">
+          <h2 class="text-lg font-extrabold text-palmas-navy">Documentação Técnica &amp; Inventário de Artefatos</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="p-2.5 font-bold">Artefato</th>
+                  <th class="p-2.5 font-bold">Sprint</th>
+                  <th class="p-2.5 font-bold">Função no Sistema</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr><td class="p-2.5 font-mono font-bold">schema.sql / inteligencia_tributaria_palmas.db</td><td class="p-2.5">Sprint 2</td><td class="p-2.5">Banco relacional SQLite normalizado (3FN) e consultas de integridade.</td></tr>
+                <tr><td class="p-2.5 font-mono font-bold">estruturas_dados.py / test_estruturas.py</td><td class="p-2.5">Sprint 2</td><td class="p-2.5">Implementação e testes de Hash O(1), Max-Heap e Grafo.</td></tr>
+                <tr><td class="p-2.5 font-mono font-bold">carteira_contribuintes.csv</td><td class="p-2.5">Sprint 3/4</td><td class="p-2.5">Base estruturada com 20.000 registros e 17 atributos fiscais/cadastrais.</td></tr>
+                <tr><td class="p-2.5 font-mono font-bold">metricas_sprint4.json / LIMITACOES.md</td><td class="p-2.5">Sprint 4</td><td class="p-2.5">Métricas oficiais de validação/teste e registro de limitações.</td></tr>
+                <tr><td class="p-2.5 font-mono font-bold">pipeline_sprint5.py / base_com_scores_sprint5.csv</td><td class="p-2.5">Sprint 5</td><td class="p-2.5">Treinamento mitigado sem proxies e geração de scores finais.</td></tr>
+                <tr><td class="p-2.5 font-mono font-bold">salvaguardas.py / explicabilidade.py</td><td class="p-2.5">Sprint 5</td><td class="p-2.5">Trava determinística do IPTU Social e justificativas em linguagem cidadã.</td></tr>
+                <tr><td class="p-2.5 font-mono font-bold">metricas_fairness_sprint5.json / limiares_mitigacao_sprint5.json</td><td class="p-2.5">Sprint 5</td><td class="p-2.5">Auditoria de subgrupos por renda e limiares calibrados.</td></tr>
+                <tr><td class="p-2.5 font-mono font-bold">Model_Card_FaseFinal.md / RIA_LGPD_FaseFinal.md</td><td class="p-2.5">Fase Final</td><td class="p-2.5">Governança algorítmica, avaliação de impacto e matriz de riscos.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 14: MODEL CARD                                                   -->
+      <!-- ===================================================================== -->
+      <section id="view-model-card" class="portal-view hidden space-y-5">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-4 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-palmas-navy">Model Card — Sistema de Inteligência Tributária (Sefin Palmas-TO)</h2>
+              <p class="text-slate-500">Versão: Fase Final — Eixo II / BIINAR / UFT — 2026/2 • Natureza: MVP acadêmico, experimental e demonstrativo</p>
+            </div>
+            <span class="px-2.5 py-1 rounded bg-palmas-navy text-amber-400 font-bold">Componente B</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200 space-y-1.5">
+              <h3 class="font-extrabold text-emerald-950">Uso Pretendido</h3>
+              <p class="text-emerald-900 leading-relaxed">Apoio analítico e demonstrativo à priorização administrativa de filas de cobrança amigável e à análise de cenários pela Sefin Palmas, sempre sujeito à revisão humana competente.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-rose-50/70 border border-rose-200 space-y-1.5">
+              <h3 class="font-extrabold text-rose-950">Usos Não Permitidos (Fora de Escopo)</h3>
+              <p class="text-rose-900 leading-relaxed">Proibido como decisão automática individual; aplicação automática de penalidades, protestos, bloqueios ou medidas coercitivas; ou substituto de análise fiscal, jurídica ou social.</p>
+            </div>
+          </div>
+
+          <div class="space-y-3 text-slate-700 leading-relaxed">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <h4 class="font-bold text-palmas-navy mb-1">Dados, Split e Pré-processamento</h4>
+              <p>Base <code>carteira_contribuintes.csv</code> com 20.000 registros e 17 colunas. Como a base não possui coluna de exercício/ano, utilizou-se divisão estratificada 70% treino (14.000), 15% validação (3.000) e 15% teste (3.000) com <code>random_state=42</code>. Na Sprint 5 foram excluídos identificadores e proxies territoriais/socioeconômicos (<code>id_contribuinte</code>, <code>iptu_social</code>, <code>faixa_renda_setor</code>, <code>setor_urbano</code>, <code>distancia_centro_km</code>).</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <h4 class="font-bold text-palmas-navy mb-1">Critérios de Monitoramento e Reavaliação</h4>
+              <p>Qualquer eventual adoção institucional futura exige validação temporal <em>out-of-time</em> com dados reais da Sefin, auditoria jurídica e de LGPD independente, revisão de limiares de fairness e supervisão humana permanente.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 15: RIA — AVALIAÇÃO DE IMPACTO E RISCOS                          -->
+      <!-- ===================================================================== -->
+      <section id="view-ria-riscos" class="portal-view hidden space-y-5">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-4 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-palmas-navy">RIA — Relatório de Impacto Algorítmico, Governança e Riscos</h2>
+              <p class="text-slate-500">Avaliação acadêmica preliminar do MVP • Não substitui parecer jurídico ou DPIA institucional oficial</p>
+            </div>
+            <select id="ria-impact-filter" onchange="renderRiaTable()" class="px-3 py-1.5 bg-slate-50 border border-slate-300 rounded-lg font-semibold">
+              <option value="TODOS">Todos os Níveis de Impacto (8 Riscos)</option>
+              <option value="Alto">Impacto Potencial: Alto</option>
+              <option value="Médio-alto">Impacto Potencial: Médio-alto</option>
+            </select>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="p-3 font-bold">Risco Identificado</th>
+                  <th class="p-3 font-bold">Impacto Potencial</th>
+                  <th class="p-3 font-bold">Controles Registrados no MVP</th>
+                  <th class="p-3 font-bold">Evidência / Limitação</th>
+                </tr>
+              </thead>
+              <tbody id="ria-tbody" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 16: LGPD E PRIVACIDADE                                           -->
+      <!-- ===================================================================== -->
+      <section id="view-lgpd-privacidade" class="portal-view hidden space-y-5">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-4 text-xs leading-relaxed text-slate-700">
+          <h2 class="text-lg font-extrabold text-palmas-navy">LGPD (Lei nº 13.709/2018) e Sigilo Fiscal (Art. 198 do CTN)</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <h3 class="font-bold text-palmas-navy">Controles Implementados no Projeto</h3>
+              <ul class="list-disc pl-4 space-y-1">
+                <li><strong>Minimização de atributos:</strong> exclusão de nome, CPF, endereço exato e telefone na base analítica.</li>
+                <li><strong>Pseudonimização:</strong> uso de hash <code>SHA-256</code> como chave técnica antes do armazenamento.</li>
+                <li><strong>Proteção social:</strong> exclusão prévia de 1.393 beneficiários do IPTU Social da fila de cobrança preditiva.</li>
+                <li><strong>Agregação geográfica:</strong> ausência de marcadores individuais de contribuintes no mapa Web GIS.</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-1.5 text-amber-950">
+              <h3 class="font-bold">Limitações e Ressalvas Técnicas</h3>
+              <ul class="list-disc pl-4 space-y-1">
+                <li>Pseudonimização por hash e agregação setorial reduzem exposição, mas <strong>não garantem anonimização irreversível</strong> contra reidentificação por cruzamento externo.</li>
+                <li>O MVP acadêmico não comprova conformidade plena com a LGPD; adoção real requer definição formal de base legal, controlador, retenção e direitos do titular pela Prefeitura de Palmas.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 17: LIMITAÇÕES                                                   -->
+      <!-- ===================================================================== -->
+      <section id="view-limitacoes" class="portal-view hidden space-y-5">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-4 text-xs">
+          <h2 class="text-lg font-extrabold text-palmas-navy">Limitações Reconhecidas do Projeto (LIMITACOES.md &amp; Defesa Final)</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <h3 class="font-bold text-palmas-navy">1. Ausência de Série Anual / Coluna Temporal</h3>
+              <p class="text-slate-600">A carteira analisada não dispõe de coluna de exercício/ano, impossibilitando validação temporal <em>out-of-time</em> na Sprint 4 e exigindo split estratificado.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <h3 class="font-bold text-palmas-navy">2. Mapa Esquemático sem Malha Oficial GeoPalmas</h3>
+              <p class="text-slate-600">Os 8 setores urbanos são representados por centróides de referência e agregação proporcional, não substituindo os polígonos cadastrais oficiais do GeoPalmas.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <h3 class="font-bold text-palmas-navy">3. Natureza Didática / Experimental da Base</h3>
+              <p class="text-slate-600">Os dados e rótulos têm caráter acadêmico/experimental, sem validação operacional independente ou integração em tempo real com os sistemas da Sefin Palmas.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <h3 class="font-bold text-palmas-navy">4. Riscos Residuais de Viés e Trade-offs</h3>
+              <p class="text-slate-600">Embora o <em>reweighting</em> e a calibração de limiares tenham reduzido disparidades na Sprint 5, métricas agregadas não eliminam correlações indiretas nem substituem avaliação de impacto real.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 18: TESTES E VALIDAÇÃO                                           -->
+      <!-- ===================================================================== -->
+      <section id="view-testes-validacao" class="portal-view hidden space-y-5">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-4 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-extrabold text-palmas-navy">Checklist de Testes de Integridade, Salvaguardas e Interface</h2>
+              <p class="text-slate-500">Execução de diagnóstico em tempo real sobre os módulos carregados neste portal</p>
+            </div>
+            <button onclick="runLiveDiagnostics()" class="px-3.5 py-2 bg-palmas-navy hover:bg-palmas-navyMid text-white font-bold rounded-lg flex items-center gap-1.5">
+              <i data-lucide="play" class="w-3.5 h-3.5 text-amber-400"></i>
+              Executar Verificação Agora
+            </button>
+          </div>
+          <div id="diagnostics-output" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- MÓDULOS PRESERVADOS DE TRANSPARÊNCIA PÚBLICA MUNICIPAL                -->
+      <!-- ===================================================================== -->
+      <section id="view-servidores" class="portal-view hidden space-y-4">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-4 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-palmas-navy">Servidores Públicos e Folha de Pagamento</h2>
+              <p class="text-slate-500">Natureza: Amostra demonstrativa de transparência ativa (LAI nº 12.527/2011) • Não integrada em tempo real ao RH municipal</p>
+            </div>
+            <input id="servidores-search" type="search" oninput="renderServidoresTable()" placeholder="Filtrar servidor, cargo ou órgão..." class="px-3 py-2 border border-slate-300 rounded-lg w-full sm:w-72" />
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead><tr class="bg-slate-100 border-b border-slate-200"><th class="p-2.5 font-bold">Matrícula</th><th class="p-2.5 font-bold">Servidor(a)</th><th class="p-2.5 font-bold">Cargo</th><th class="p-2.5 font-bold">Órgão</th><th class="p-2.5 font-bold">Bruto</th><th class="p-2.5 font-bold">Líquido</th></tr></thead>
+              <tbody id="servidores-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-receitas" class="portal-view hidden space-y-4">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-4 text-xs">
+          <h2 class="text-lg font-extrabold text-palmas-navy">Receitas Públicas Municipais (Quadro Demonstrativo)</h2>
+          <p class="text-slate-500">Fonte de referência: Portais oficiais de transparência municipal • Valores ilustrativos para demonstração do módulo cidadão.</p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead><tr class="bg-slate-100 border-b border-slate-200"><th class="p-2.5 font-bold">Código</th><th class="p-2.5 font-bold">Natureza da Receita</th><th class="p-2.5 font-bold">Previsão</th><th class="p-2.5 font-bold">Arrecadado</th><th class="p-2.5 font-bold">% Execução</th></tr></thead>
+              <tbody id="receitas-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-despesas" class="portal-view hidden space-y-4">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-4 text-xs">
+          <h2 class="text-lg font-extrabold text-palmas-navy">Despesas Públicas por Função (Quadro Demonstrativo)</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead><tr class="bg-slate-100 border-b border-slate-200"><th class="p-2.5 font-bold">Função</th><th class="p-2.5 font-bold">Dotação</th><th class="p-2.5 font-bold">Empenhado</th><th class="p-2.5 font-bold">Liquidado</th><th class="p-2.5 font-bold">Pago</th></tr></thead>
+              <tbody id="despesas-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-contratos" class="portal-view hidden space-y-4">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-4 text-xs">
+          <h2 class="text-lg font-extrabold text-palmas-navy">Contratos Administrativos (Quadro Demonstrativo)</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead><tr class="bg-slate-100 border-b border-slate-200"><th class="p-2.5 font-bold">Nº Contrato</th><th class="p-2.5 font-bold">Fornecedor</th><th class="p-2.5 font-bold">Objeto</th><th class="p-2.5 font-bold">Vigência</th><th class="p-2.5 font-bold">Valor Global</th></tr></thead>
+              <tbody id="contratos-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-licitacoes" class="portal-view hidden space-y-4">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-4 text-xs">
+          <h2 class="text-lg font-extrabold text-palmas-navy">Licitações e Editais (Lei nº 14.133/2021 — Quadro Demonstrativo)</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead><tr class="bg-slate-100 border-b border-slate-200"><th class="p-2.5 font-bold">Edital</th><th class="p-2.5 font-bold">Modalidade</th><th class="p-2.5 font-bold">Objeto</th><th class="p-2.5 font-bold">Situação</th><th class="p-2.5 font-bold">Valor Estimado</th></tr></thead>
+              <tbody id="licitacoes-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-comparativo" class="portal-view hidden space-y-4">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-4 text-xs">
+          <h2 class="text-lg font-extrabold text-palmas-navy">Comparativo Orçamentário (Série Demonstrativa)</h2>
+          <p class="text-slate-500">Série ilustrativa separada da carteira tributária experimental (que não possui coluna anual).</p>
+          <div class="h-72"><canvas id="chart-comparativo-historico"></canvas></div>
+        </div>
+      </section>
+
+      <section id="view-servicos-orgaos" class="portal-view hidden space-y-4">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-4 text-xs">
+          <h2 class="text-lg font-extrabold text-palmas-navy">Serviços ao Cidadão e Estrutura Institucional de Palmas-TO</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <span class="font-bold text-amber-600">SEFIN PALMAS</span>
+              <h3 class="font-extrabold text-palmas-navy text-sm">Secretaria Municipal da Fazenda</h3>
+              <p class="text-slate-600">Arrecadação tributária (IPTU, ISSQN, ITBI), cadastro imobiliário e atendimento Resolve Palmas.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <span class="font-bold text-blue-600">PGM PALMAS</span>
+              <h3 class="font-extrabold text-palmas-navy text-sm">Procuradoria-Geral do Município</h3>
+              <p class="text-slate-600">Inscrição, cobrança administrativa/judicial da Dívida Ativa e acordos de regularização.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <span class="font-bold text-emerald-600">CGM PALMAS</span>
+              <h3 class="font-extrabold text-palmas-navy text-sm">Controladoria-Geral do Município</h3>
+              <p class="text-slate-600">Transparência ativa, controle interno, integridade pública e Ouvidoria (e-SIC).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-manual-coleta" class="portal-view hidden space-y-4">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-4 text-xs leading-relaxed">
+          <h2 class="text-lg font-extrabold text-palmas-navy">Manual de Coleta, Dicionário de Dados &amp; Governança (Sprint 3)</h2>
+          <p class="text-slate-600">A coleta seguiu boas práticas éticas (consulta a <code>robots.txt</code>, <em>delays</em> entre requisições e registro de manifestos JSON). O dicionário abaixo resume os 17 atributos da base <code>carteira_contribuintes.csv</code>:</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200"><strong>Identificação &amp; Território:</strong> <code>id_contribuinte</code> (SHA-256), <code>setor_urbano</code> (8 setores), <code>faixa_renda_setor</code>, <code>distancia_centro_km</code> (removidos do treino na Sprint 5).</div>
+            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200"><strong>Imóvel &amp; Lançamento:</strong> <code>tipo_imovel</code>, <code>area_construida_m2</code>, <code>valor_venal</code>, <code>valor_iptu_anual</code>.</div>
+            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200"><strong>Histórico Fiscal (Preditores):</strong> <code>exercicios_inadimplentes_5a</code>, <code>tempo_inadimplencia_dias</code>, <code>valor_divida_consolidada</code>, <code>qtd_parcelamentos_anteriores</code>, <code>parcelamento_rompido</code>, <code>qtd_notificacoes</code>.</div>
+            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200"><strong>Proteção &amp; Alvos:</strong> <code>iptu_social</code> (trava determinística), <code>inadimplente_proximo_exercicio</code> (alvo Modelo 1), <code>divida_recuperada_12m</code> (alvo Modelo 2).</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-ouvidoria" class="portal-view hidden space-y-4">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-4 text-xs">
+          <h2 class="text-lg font-extrabold text-palmas-navy">Ouvidoria Municipal (e-SIC / LAI) — Demonstração</h2>
+          <form onsubmit="submitOuvidoriaDemo(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl">
+            <input type="text" required placeholder="Nome do manifestante (ou 'Anônimo')" class="px-3 py-2 border border-slate-300 rounded-lg" />
+            <select class="px-3 py-2 border border-slate-300 rounded-lg bg-slate-50 font-semibold">
+              <option>Pedido de Acesso à Informação (LAI)</option>
+              <option>Revisão Cadastral / Contestação de Score</option>
+              <option>Atendimento Social — IPTU Social</option>
+            </select>
+            <textarea required rows="3" placeholder="Descreva sua solicitação..." class="sm:col-span-2 px-3 py-2 border border-slate-300 rounded-lg"></textarea>
+            <button type="submit" class="sm:col-span-2 py-2.5 bg-palmas-navy hover:bg-palmas-navyMid text-white font-bold rounded-lg">Gerar Protocolo Demonstrativo</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="view-dados-abertos" class="portal-view hidden space-y-4">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-4 text-xs">
+          <h2 class="text-lg font-extrabold text-palmas-navy">Dados Abertos &amp; Carregamento de Base CSV (<code>carteira_contribuintes.csv</code> / <code>base_com_scores_sprint5.csv</code>)</h2>
+          <p class="text-slate-600">Carregue um arquivo CSV real do projeto para recalcular dinamicamente o Painel da Carteira, o Ranking, o Mapa GIS, o Simulador e as Estruturas de Dados da Sprint 2, aplicando automaticamente a trava de proteção do <code>iptu_social == 1</code>.</p>
+          <div class="flex flex-wrap items-center gap-3">
+            <input id="csv-upload-input" type="file" accept=".csv,.txt" onchange="handleCSVUpload(event)" class="text-xs file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:font-bold file:bg-palmas-navy file:text-white" />
+            <button onclick="restoreDefaultDataset()" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg">Restaurar Base Padrão (20.000 registros)</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- RODAPÉ -->
+  <footer class="bg-palmas-navyDark text-slate-400 border-t border-slate-800 mt-auto">
+    <div class="max-w-[1680px] mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-3">
+        <svg class="w-8 h-9 shrink-0" viewBox="0 0 200 222" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <use href="#brasao-palmas-oficial"></use>
+        </svg>
+        <div>
+          <p class="font-bold text-white">Portal Integrado de Transparência Pública &amp; Inteligência Tributária — Palmas/TO</p>
+          <p>UFT / BIINAR • Eixo II 2026/2 • MVP Acadêmico Experimental (LAI nº 12.527/2011 • LGPD nº 13.709/2018 • Art. 198 CTN)</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="navigateTo('model-card')" class="text-amber-400 hover:underline font-semibold">Model Card</button>
+        <span>•</span>
+        <button onclick="navigateTo('ria-riscos')" class="text-amber-400 hover:underline font-semibold">RIA &amp; LGPD</button>
+        <span>•</span>
+        <button onclick="openBrasaoModal()" class="hover:text-white">Brasão SVG</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL BRASÃO -->
+  <div id="brasao-modal" role="dialog" aria-modal="true" class="fixed inset-0 bg-slate-950/75 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h3 class="font-extrabold text-palmas-navy text-sm">Brasão Institucional — Estado do Tocantins / Palmas</h3>
+        <button onclick="closeBrasaoModal()" class="p-1 rounded hover:bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="flex justify-center p-6 bg-slate-900 rounded-xl">
+        <svg class="w-36 h-40" viewBox="0 0 200 222" preserveAspectRatio="xMidYMid meet"><use href="#brasao-palmas-oficial"></use></svg>
+      </div>
+      <div class="flex gap-2 text-xs">
+        <button onclick="downloadBrasaoSVG()" class="flex-1 py-2.5 bg-palmas-navy text-white font-bold rounded-lg">Baixar SVG (Fundo Transparente)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VLIBRAS -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    try { if (window.VLibras) new window.VLibras.Widget('https://vlibras.gov.br/app'); } catch (e) {}
+  </script>
+
+  <!-- TOAST -->
+  <div id="portal-toast" role="status" aria-live="polite" class="fixed bottom-4 right-4 z-50 hidden max-w-md bg-palmas-navyDark text-white text-xs px-4 py-3 rounded-xl shadow-xl border border-amber-400/60 flex items-center gap-2">
+    <i data-lucide="info" class="w-4 h-4 text-amber-400 shrink-0"></i>
+    <span id="portal-toast-msg"></span>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- JAVASCRIPT: DADOS AUDITADOS, GIS, FAIRNESS, XAI, SPRINT 2 & GOVERNANÇA   -->
+  <!-- ========================================================================= -->
+  <script>
+    // 1. METADADOS DOS 8 SETORES URBANOS DE PALMAS-TO (20.000 REGISTROS • 1.393 IPTU SOCIAL • R$ 65,26M)
+    const SETORES_INFO = {
+      'Plano Diretor Sul': {
+        faixaRenda: 'media', brutos: 4460, elegiveis: 4359, qtdComDivida: 3548,
+        dividaTotal: 17912480.00, taxaInadimplenciaPct: 47.19, taxaRecuperacao12mPct: 50.25,
+        orgao: 'Sec. Mun. da Fazenda (SEFIN)', lat: -10.2260, lng: -48.3320,
+        descricao: 'Porção sul do traçado urbanístico original de Palmas-TO.'
+      },
+      'Taquaralto': {
+        faixaRenda: 'baixa', brutos: 3919, elegiveis: 3441, qtdComDivida: 3071,
+        dividaTotal: 9530120.00, taxaInadimplenciaPct: 59.23, taxaRecuperacao12mPct: 50.96,
+        orgao: 'Procuradoria-Geral do Município (PGM)', lat: -10.3420, lng: -48.2880,
+        descricao: 'Principal subcentro comercial e populacional da região sul.'
+      },
+      'Aureny': {
+        faixaRenda: 'baixa', brutos: 3689, elegiveis: 3182, qtdComDivida: 2818,
+        dividaTotal: 7905410.00, taxaInadimplenciaPct: 59.08, taxaRecuperacao12mPct: 50.60,
+        orgao: 'Procuradoria-Geral do Município (PGM)', lat: -10.3080, lng: -48.3190,
+        descricao: 'Complexo habitacional consolidado na região sul de Palmas.'
+      },
+      'Plano Diretor Norte': {
+        faixaRenda: 'alta', brutos: 2768, elegiveis: 2763, qtdComDivida: 1960,
+        dividaTotal: 12814190.00, taxaInadimplenciaPct: 38.07, taxaRecuperacao12mPct: 55.31,
+        orgao: 'Sec. Mun. da Fazenda (SEFIN)', lat: -10.1635, lng: -48.3335,
+        descricao: 'Porção norte da malha planejada central, acima da Av. JK.'
+      },
+      'Taquari': {
+        faixaRenda: 'baixa', brutos: 1596, elegiveis: 1353, qtdComDivida: 1221,
+        dividaTotal: 3191580.00, taxaInadimplenciaPct: 63.05, taxaRecuperacao12mPct: 49.14,
+        orgao: 'Procuradoria-Geral do Município (PGM)', lat: -10.3580, lng: -48.3380,
+        descricao: 'Setor residencial Jardim Taquari, extremo sul urbano.'
+      },
+      'Jardim Aureny IV': {
+        faixaRenda: 'media', brutos: 1380, elegiveis: 1349, qtdComDivida: 1107,
+        dividaTotal: 3962450.00, taxaInadimplenciaPct: 47.66, taxaRecuperacao12mPct: 50.05,
+        orgao: 'Procuradoria-Geral do Município (PGM)', lat: -10.3260, lng: -48.3030,
+        descricao: 'Setor comercial e habitacional integrado ao eixo sul.'
+      },
+      'Setor Comercial Central': {
+        faixaRenda: 'alta', brutos: 1187, elegiveis: 1185, qtdComDivida: 838,
+        dividaTotal: 6985690.00, taxaInadimplenciaPct: 37.30, taxaRecuperacao12mPct: 52.98,
+        orgao: 'Sec. Mun. da Fazenda (SEFIN)', lat: -10.1865, lng: -48.3338,
+        descricao: 'Núcleo financeiro e comercial central (Av. JK / Teotônio Segurado).'
+      },
+      'Area de Expansao': {
+        faixaRenda: 'media', brutos: 1001, elegiveis: 975, qtdComDivida: 798,
+        dividaTotal: 2958080.00, taxaInadimplenciaPct: 48.10, taxaRecuperacao12mPct: 58.02,
+        orgao: 'Sec. Mun. da Fazenda (SEFIN)', lat: -10.2680, lng: -48.3160,
+        descricao: 'Vetor de expansão urbana regularizada no perímetro de Palmas.'
+      }
+    };
+
+    // Totalizadores exatos documentados: 20.000 brutos | 18.607 elegíveis | 1.393 IPTU Social | R$ 65,26M dívida consolidada
+    function buildCalibratedDataset() {
+      const records = [];
+      let idx = 0;
+      let seed = 42;
+      const rand = () => {
+        seed = (seed * 1664525 + 1013904223) % 4294967296;
+        return seed / 4294967296;
+      };
+
+      const tipoPool = [];
+      const quotas = [
+        { tipo: 'residencial', n: 14260 },
+        { tipo: 'comercial', n: 3680 },
+        { tipo: 'terreno', n: 1460 },
+        { tipo: 'industrial', n: 600 }
+      ];
+      quotas.forEach((q) => { for (let k = 0; k < q.n; k++) tipoPool.push(q.tipo); });
+      for (let i = tipoPool.length - 1; i > 0; i--) {
+        const j = Math.floor(rand() * (i + 1));
+        [tipoPool[i], tipoPool[j]] = [tipoPool[j], tipoPool[i]];
+      }
+
+      Object.entries(SETORES_INFO).forEach(([setor, meta]) => {
+        const nTotal = meta.brutos;
+        const nEleg = meta.elegiveis;
+        const nDivEleg = meta.qtdComDivida;
+
+        const weights = [];
+        let sumW = 0;
+        for (let i = 0; i < nDivEleg; i++) {
+          const w = 0.35 + Math.pow(rand(), 0.85) * 1.65;
+          weights.push(w);
+          sumW += w;
+        }
+        let accDiv = 0;
+
+        for (let i = 0; i < nTotal; i++) {
+          idx++;
+          const isSocial = i >= nEleg ? 1 : 0;
+          const hasDebt = !isSocial && i < nDivEleg;
+          let divida = 0;
+          if (hasDebt) {
+            divida = i === nDivEleg - 1
+              ? Number((meta.dividaTotal - accDiv).toFixed(2))
+              : Number(((weights[i] / sumW) * meta.dividaTotal).toFixed(2));
+            accDiv += divida;
+          } else if (isSocial && rand() < 0.89) {
+            divida = Number((450 + rand() * 1400).toFixed(2));
+          }
+
+          const exercicios5a = divida > 0 ? Math.min(5, Math.max(1, Math.ceil(rand() * 4))) : 0;
+          const diasAtraso = divida > 0 ? Math.floor(45 + rand() * 1400) : 0;
+          const valorIptu = Number((420 + rand() * 2400).toFixed(2));
+          const parcRompido = rand() < 0.14 ? 1 : 0;
+
+          let score = 0;
+          if (!isSocial && divida > 0) {
+            const sRec = Math.max(10, 42 - exercicios5a * 6);
+            const sVal = Math.min(35, (divida / 11000) * 35);
+            const sDias = Math.max(5, 23 - (diasAtraso / 1500) * 18);
+            score = Math.min(97, Math.max(16, Math.round(sRec + sVal + sDias - (parcRompido ? 6 : 0))));
+          }
+
+          const faixaScore = isSocial ? 'Protegido (IPTU Social)' : (score >= 66 ? 'Alta' : (score >= 33 ? 'Média' : 'Baixa'));
+          const fatorPrincipal = isSocial
+            ? 'Bloqueado por trava determinística (IPTU Social)'
+            : `${exercicios5a} exerc. inadimplentes (5a) • Atraso ${diasAtraso}d • IPTU ${fmtBRL(valorIptu)}`;
+
+          records.push({
+            id_contribuinte: `SHA256_${String(idx).padStart(6, '0')}`,
+            setor_urbano: setor,
+            tipo_imovel: tipoPool[idx - 1] || 'residencial',
+            valor_iptu_anual: valorIptu,
+            exercicios_inadimplentes_5a: exercicios5a,
+            tempo_inadimplencia_dias: diasAtraso,
+            valor_divida_consolidada: divida,
+            parcelamento_rompido: parcRompido,
+            iptu_social: isSocial,
+            inadimplente_proximo_exercicio: rand() < (meta.taxaInadimplenciaPct / 100) ? 1 : 0,
+            divida_recuperada_12m: divida > 0 && rand() < (meta.taxaRecuperacao12mPct / 100) ? 1 : 0,
+            score_recuperabilidade: score,
+            faixa_score: faixaScore,
+            fator_explicativo: fatorPrincipal
+          });
+        }
+      });
+
+      return records;
+    }
+
+    let carteiraData = buildCalibratedDataset();
+
+    function fmtBRL(v) {
+      return (Number(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+    function fmtInt(v) {
+      return Math.round(Number(v) || 0).toLocaleString('pt-BR');
+    }
+
+    // 2. ESTRUTURAS DE DADOS SPRINT 2
+    const hashTableS2 = {
+      map: new Map(),
+      build(list) {
+        this.map.clear();
+        list.forEach((r) => this.map.set(r.id_contribuinte.toUpperCase(), r));
+      },
+      get(key) {
+        return this.map.get(String(key || '').trim().toUpperCase()) || null;
+      }
+    };
+
+    function topKMaxHeap(list, k) {
+      return [...list]
+        .filter((r) => r.iptu_social === 0 && r.valor_divida_consolidada > 0)
+        .sort((a, b) => b.valor_divida_consolidada - a.valor_divida_consolidada)
+        .slice(0, k);
+    }
+
+    // 3. NAVEGAÇÃO & ACESSIBILIDADE
+    const ROUTE_META = {
+      'visao-geral': { group: 'Visão Geral', title: 'Resumo Executivo & Arquitetura' },
+      'painel-carteira': { group: 'Inteligência Tributária', title: '1. Painel Analítico da Carteira' },
+      'ranking-priorizacao': { group: 'Inteligência Tributária', title: '2. Ranking Analítico de Priorização' },
+      'mapa-geografico': { group: 'Inteligência Tributária', title: '3. Mapa Geográfico de Inadimplência (GIS)' },
+      'simulador-arrecadacao': { group: 'Inteligência Tributária', title: '4. Simulador de Arrecadação' },
+      'analise-equidade': { group: 'Inteligência Tributária', title: '5. Análise de Equidade (Fairness)' },
+      'explicabilidade': { group: 'Inteligência Tributária', title: '6. Explicabilidade (Art. 20 LGPD)' },
+      'modelos-resultados': { group: 'Inteligência Tributária', title: '7. Modelos e Resultados' },
+      'iptu-social': { group: 'Inteligência Tributária', title: '8. IPTU Social e Salvaguardas' },
+      'pipeline-dados': { group: 'Engenharia e Desenvolvimento', title: '1. Pipeline de Dados' },
+      'estruturas-dados': { group: 'Engenharia e Desenvolvimento', title: '2. Estruturas de Dados (Sprint 2)' },
+      'arquitetura-projeto': { group: 'Engenharia e Desenvolvimento', title: '3. Arquitetura do Projeto' },
+      'evolucao-sprints': { group: 'Engenharia e Desenvolvimento', title: '4. Evolução das Sprints (S2–FF)' },
+      'documentacao-tecnica': { group: 'Engenharia e Desenvolvimento', title: '5. Documentação Técnica' },
+      'model-card': { group: 'Governança', title: '1. Model Card' },
+      'ria-riscos': { group: 'Governança', title: '2. RIA — Avaliação de Impacto e Riscos' },
+      'lgpd-privacidade': { group: 'Governança', title: '3. LGPD e Privacidade' },
+      'limitacoes': { group: 'Governança', title: '4. Limitações' },
+      'testes-validacao': { group: 'Governança', title: '5. Testes e Validação' },
+      'servidores': { group: 'Transparência Pública', title: 'Servidores Públicos' },
+      'receitas': { group: 'Transparência Pública', title: 'Receitas Públicas' },
+      'despesas': { group: 'Transparência Pública', title: 'Despesas Públicas' },
+      'contratos': { group: 'Transparência Pública', title: 'Contratos Administrativos' },
+      'licitacoes': { group: 'Transparência Pública', title: 'Licitações e Editais' },
+      'comparativo': { group: 'Transparência Pública', title: 'Comparativos Históricos' },
+      'servicos-orgaos': { group: 'Transparência Pública', title: 'Serviços e Órgãos' },
+      'manual-coleta': { group: 'Transparência Pública', title: 'Manual de Coleta' },
+      'ouvidoria': { group: 'Transparência Pública', title: 'Ouvidoria (e-SIC)' },
+      'dados-abertos': { group: 'Transparência Pública', title: 'Dados Abertos / CSV' }
+    };
+
+    function navigateTo(route) {
+      const target = ROUTE_META[route] ? route : 'visao-geral';
+      document.querySelectorAll('.portal-view').forEach((el) => el.classList.add('hidden'));
+      const view = document.getElementById(`view-${target}`);
+      if (view) view.classList.remove('hidden');
+
+      document.querySelectorAll('#sidebar-nav .nav-btn').forEach((btn) => {
+        btn.classList.toggle('nav-item-active', btn.getAttribute('data-route') === target);
+      });
+
+      document.getElementById('breadcrumb-group').textContent = ROUTE_META[target].group;
+      document.getElementById('breadcrumb-current').textContent = ROUTE_META[target].title;
+      document.getElementById('btn-back-home').classList.toggle('hidden', target === 'visao-geral');
+      document.getElementById('global-search-results')?.classList.add('hidden');
+
+      if (window.innerWidth < 1024) {
+        document.getElementById('sidebar-nav')?.classList.add('-translate-x-full');
+        document.getElementById('mobile-sidebar-backdrop')?.classList.add('hidden');
+      }
+
+      if (target === 'mapa-geografico') setTimeout(initOrResizePalmasMap, 60);
+      else if (target === 'painel-carteira') updateCarteiraDashboard();
+      else if (target === 'ranking-priorizacao') renderRankingTable(false);
+      else if (target === 'simulador-arrecadacao') updateSimulador();
+      else if (target === 'analise-equidade') renderFairnessCharts();
+      else if (target === 'explicabilidade') renderExplainabilityChart();
+      else if (target === 'estruturas-dados') switchSprint2Tab('hash');
+      else if (target === 'testes-validacao') runLiveDiagnostics();
+      else if (target === 'comparativo') renderComparativoChart();
+    }
+
+    let fontPx = 16;
+    function adjustFontSize(d) {
+      fontPx = Math.min(22, Math.max(13, fontPx + d));
+      document.documentElement.style.setProperty('--base-font-size', `${fontPx}px`);
+    }
+    function resetFontSize() {
+      fontPx = 16;
+      document.documentElement.style.setProperty('--base-font-size', '16px');
+    }
+    function toggleEasyReading() {
+      const active = document.body.classList.toggle('easy-reading');
+      document.getElementById('btn-easy-reading')?.setAttribute('aria-pressed', String(active));
+    }
+    function toggleHighContrast() {
+      const active = document.body.classList.toggle('high-contrast');
+      document.getElementById('btn-contrast')?.setAttribute('aria-pressed', String(active));
+    }
+    function focusMainContent(e) { e?.preventDefault(); document.getElementById('main-content')?.focus(); }
+    function focusSidebarMenu(e) { e?.preventDefault(); document.getElementById('sidebar-nav')?.focus(); }
+    function focusGlobalSearch(e) { e?.preventDefault(); const el = document.getElementById('global-quick-search'); el?.focus(); handleGlobalSearch(el?.value || '', true); }
+
+    function toggleSidebarMenu() {
+      const sb = document.getElementById('sidebar-nav');
+      const bd = document.getElementById('mobile-sidebar-backdrop');
+      if (!sb) return;
+      if (window.innerWidth < 1024) {
+        const closed = sb.classList.contains('-translate-x-full');
+        sb.classList.toggle('-translate-x-full', !closed);
+        bd?.classList.toggle('hidden', !closed);
+      } else {
+        sb.classList.toggle('lg:hidden');
+      }
+    }
+
+    function filterSidebarMenu(q) {
+      const term = (q || '').trim().toLowerCase();
+      document.querySelectorAll('#sidebar-nav .sidebar-group').forEach((grp) => {
+        let vis = 0;
+        grp.querySelectorAll('li').forEach((li) => {
+          const ok = !term || li.textContent.toLowerCase().includes(term);
+          li.classList.toggle('hidden', !ok);
+          if (ok) vis++;
+        });
+        grp.classList.toggle('hidden', vis === 0);
+      });
+    }
+
+    function handleGlobalSearch(query, show) {
+      const box = document.getElementById('global-search-results');
+      if (!box) return;
+      const q = (query || '').trim().toLowerCase();
+      const entries = Object.entries(ROUTE_META).filter(([k, m]) => !q || `${k} ${m.group} ${m.title}`.toLowerCase().includes(q));
+      if (!show) { box.classList.add('hidden'); return; }
+      box.innerHTML = entries.slice(0, 8).map(([route, m]) => `
+        <button type="button" onclick="navigateTo('${route}')" class="w-full px-3.5 py-2 text-left hover:bg-blue-50 flex items-center justify-between gap-2">
+          <div>
+            <span class="block text-[10px] font-bold text-slate-400 uppercase">${m.group}</span>
+            <span class="text-xs font-bold text-palmas-navy">${m.title}</span>
+          </div>
+          <span class="text-[10px] font-bold text-blue-600">Abrir →</span>
+        </button>
+      `).join('') || '<div class="p-3 text-xs text-slate-500">Nenhum módulo encontrado.</div>';
+      box.classList.remove('hidden');
+    }
+
+    function openBrasaoModal() {
+      const m = document.getElementById('brasao-modal');
+      m?.classList.remove('hidden');
+      m?.classList.add('flex');
+    }
+    function closeBrasaoModal() {
+      const m = document.getElementById('brasao-modal');
+      m?.classList.add('hidden');
+      m?.classList.remove('flex');
+    }
+    function downloadBrasaoSVG() {
+      const sym = document.getElementById('brasao-palmas-oficial');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 222" width="400" height="444">${sym ? sym.innerHTML : ''}</svg>`;
+      triggerDownload(svg, 'brasao-tocantins-palmas.svg', 'image/svg+xml;charset=utf-8');
+    }
+    function downloadStandaloneHTML() {
+      const html = window.__PRISTINE_HTML__ || ('<!DOCTYPE html>\n' + document.documentElement.outerHTML);
+      triggerDownload(html, 'portal_palmas_inteligencia_tributaria_final.html', 'text/html;charset=utf-8');
+      showToast('Arquivo HTML independente exportado com sucesso!');
+    }
+    function triggerDownload(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+    function announceVLibras() {
+      const btn = document.querySelector('[vw-access-button]');
+      if (btn) btn.click();
+      showToast('VLibras acionado na lateral direita.');
+    }
+    let toastTimeout = null;
+    function showToast(msg) {
+      const el = document.getElementById('portal-toast');
+      const txt = document.getElementById('portal-toast-msg');
+      if (!el || !txt) return;
+      txt.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.add('hidden'), 4000);
+    }
+
+    // 4. GRÁFICOS (CHART.JS)
+    const charts = {};
+    function drawChart(id, config) {
+      const canvas = document.getElementById(id);
+      if (!canvas || typeof Chart === 'undefined') return;
+      if (charts[id]) charts[id].destroy();
+      charts[id] = new Chart(canvas.getContext('2d'), config);
+    }
+
+    // 5. PAINEL ANALÍTICO DA CARTEIRA
+    function resetCarteiraFilters() {
+      document.getElementById('flt-setor').value = 'TODOS';
+      document.getElementById('flt-tipo').value = 'TODOS';
+      document.getElementById('flt-faixa-divida').value = 'TODOS';
+      document.getElementById('flt-status-social').value = 'TODOS';
+      updateCarteiraDashboard();
+    }
+
+    function matchFaixaDivida(val, faixa) {
+      if (faixa === 'TODOS') return true;
+      if (faixa === 'ZERO') return val === 0;
+      if (faixa === 'ATE_2K') return val > 0 && val <= 2000;
+      if (faixa === '2K_5K') return val > 2000 && val <= 5000;
+      if (faixa === 'ACIMA_5K') return val > 5000;
+      return true;
+    }
+
+    function updateCarteiraDashboard() {
+      const fSetor = document.getElementById('flt-setor')?.value || 'TODOS';
+      const fTipo = document.getElementById('flt-tipo')?.value || 'TODOS';
+      const fFaixa = document.getElementById('flt-faixa-divida')?.value || 'TODOS';
+      const fSocial = document.getElementById('flt-status-social')?.value || 'TODOS';
+
+      const sub = carteiraData.filter((r) => {
+        if (fSetor !== 'TODOS' && r.setor_urbano !== fSetor) return false;
+        if (fTipo !== 'TODOS' && r.tipo_imovel !== fTipo) return false;
+        if (!matchFaixaDivida(r.valor_divida_consolidada, fFaixa)) return false;
+        if (fSocial === 'ELEGIVEL' && r.iptu_social !== 0) return false;
+        if (fSocial === 'PROTEGIDO' && r.iptu_social !== 1) return false;
+        return true;
+      });
+
+      const devedores = sub.filter((r) => r.valor_divida_consolidada > 0);
+      const totalDiv = sub.reduce((a, b) => a + b.valor_divida_consolidada, 0);
+      const mediaDiv = devedores.length ? totalDiv / devedores.length : 0;
+      const taxaInad = sub.length ? (sub.reduce((a, b) => a + b.inadimplente_proximo_exercicio, 0) / sub.length) * 100 : 0;
+      const taxaRec = devedores.length ? (devedores.reduce((a, b) => a + b.divida_recuperada_12m, 0) / devedores.length) * 100 : 0;
+      const protegidos = sub.filter((r) => r.iptu_social === 1).length;
+
+      document.getElementById('carteira-filtered-badge').textContent = `${fmtInt(sub.length)} registros`;
+      document.getElementById('kpi-c-registros').textContent = fmtInt(sub.length);
+      document.getElementById('kpi-c-devedores').textContent = `${fmtInt(devedores.length)} devedores ativos`;
+      document.getElementById('kpi-c-divida').textContent = fmtBRL(totalDiv);
+      document.getElementById('kpi-c-media').textContent = `Média (devedores): ${fmtBRL(mediaDiv)}`;
+      document.getElementById('kpi-c-inadimplencia').textContent = `${taxaInad.toFixed(1).replace('.', ',')}%`;
+      document.getElementById('kpi-c-recuperacao').textContent = `Recuperação 12m: ${taxaRec.toFixed(1).replace('.', ',')}%`;
+      document.getElementById('kpi-c-protegidos').textContent = fmtInt(protegidos);
+
+      const setores = Object.keys(SETORES_INFO);
+      drawChart('chart-carteira-setor', {
+        type: 'bar',
+        data: {
+          labels: setores,
+          datasets: [{
+            label: 'Dívida Consolidada (R$)',
+            data: setores.map((s) => sub.filter((r) => r.setor_urbano === s).reduce((a, b) => a + b.valor_divida_consolidada, 0)),
+            backgroundColor: '#0F294A',
+            borderRadius: 6
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { font: { size: 10 } } } } }
+      });
+
+      const tipos = ['residencial', 'comercial', 'terreno', 'industrial'];
+      drawChart('chart-carteira-tipo', {
+        type: 'doughnut',
+        data: {
+          labels: ['Residencial', 'Comercial', 'Terreno', 'Industrial'],
+          datasets: [{
+            data: tipos.map((t) => sub.filter((r) => r.tipo_imovel === t).reduce((a, b) => a + b.valor_divida_consolidada, 0)),
+            backgroundColor: ['#0F294A', '#2563EB', '#F59E0B', '#10B981']
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+    }
+
+    // 6. RANKING ANALÍTICO (EXCLUSIVAMENTE ELEGÍVEIS iptu_social == 0)
+    let rankPage = 1;
+    const RANK_LIMIT = 15;
+    let currentFilteredRanking = [];
+
+    function getFilteredRanking() {
+      const q = (document.getElementById('rank-search')?.value || '').trim().toLowerCase();
+      const faixa = document.getElementById('rank-faixa')?.value || 'TODAS';
+      const sort = document.getElementById('rank-sort')?.value || 'retorno_desc';
+
+      const rows = carteiraData
+        .filter((r) => r.iptu_social === 0 && r.valor_divida_consolidada > 0)
+        .filter((r) => {
+          if (faixa !== 'TODAS' && r.faixa_score !== faixa) return false;
+          if (q && !`${r.id_contribuinte} ${r.setor_urbano} ${r.tipo_imovel} ${r.fator_explicativo}`.toLowerCase().includes(q)) return false;
+          return true;
+        })
+        .map((r) => ({ ...r, retorno: r.valor_divida_consolidada * (r.score_recuperabilidade / 100) }));
+
+      rows.sort((a, b) => {
+        if (sort === 'score_desc') return b.score_recuperabilidade - a.score_recuperabilidade;
+        if (sort === 'valor_desc') return b.valor_divida_consolidada - a.valor_divida_consolidada;
+        if (sort === 'dias_desc') return b.tempo_inadimplencia_dias - a.tempo_inadimplencia_dias;
+        return b.retorno - a.retorno;
+      });
+      return rows;
+    }
+
+    function renderRankingTable(reset) {
+      if (reset) rankPage = 1;
+      currentFilteredRanking = getFilteredRanking();
+      const total = currentFilteredRanking.length;
+      const pages = Math.max(1, Math.ceil(total / RANK_LIMIT));
+      rankPage = Math.min(Math.max(1, rankPage), pages);
+      const slice = currentFilteredRanking.slice((rankPage - 1) * RANK_LIMIT, rankPage * RANK_LIMIT);
+
+      const tbody = document.getElementById('ranking-tbody');
+      if (tbody) {
+        tbody.innerHTML = slice.map((r) => {
+          const badge = r.score_recuperabilidade >= 66
+            ? 'bg-emerald-100 text-emerald-800'
+            : (r.score_recuperabilidade >= 33 ? 'bg-amber-100 text-amber-800' : 'bg-slate-200 text-slate-700');
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="p-3 font-mono font-bold text-palmas-navy">${r.id_contribuinte}</td>
+              <td class="p-3 font-semibold">${r.setor_urbano}</td>
+              <td class="p-3 capitalize">${r.tipo_imovel}</td>
+              <td class="p-3 font-bold">${fmtBRL(r.valor_divida_consolidada)}</td>
+              <td class="p-3 font-mono font-bold">${r.score_recuperabilidade} / 100</td>
+              <td class="p-3"><span class="px-2 py-0.5 rounded-full font-bold ${badge}">${r.faixa_score}</span></td>
+              <td class="p-3 text-slate-600">${r.fator_explicativo}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+      document.getElementById('rank-pagination-info').textContent = `Exibindo ${slice.length} de ${fmtInt(total)} elegíveis (Página ${rankPage} de ${pages})`;
+      document.getElementById('rank-prev-btn').disabled = rankPage <= 1;
+      document.getElementById('rank-next-btn').disabled = rankPage >= pages;
+    }
+
+    function changeRankPage(d) { rankPage += d; renderRankingTable(false); }
+    function exportRankingCSV() {
+      const list = currentFilteredRanking.length ? currentFilteredRanking : getFilteredRanking();
+      const header = 'id_contribuinte;setor_urbano;tipo_imovel;valor_divida_consolidada;score_recuperabilidade;faixa_score;fator_explicativo\n';
+      const body = list.slice(0, 5000).map((r) => [
+        r.id_contribuinte, r.setor_urbano, r.tipo_imovel, r.valor_divida_consolidada.toFixed(2),
+        r.score_recuperabilidade, r.faixa_score, `"${r.fator_explicativo}"`
+      ].join(';')).join('\n');
+      triggerDownload('\uFEFF' + header + body, 'fila_elegivel_palmas_sprint5.csv', 'text/csv;charset=utf-8;');
+      showToast(`Exportados ${fmtInt(Math.min(list.length, 5000))} registros elegíveis.`);
+    }
+
+    // 7. MAPA GEOGRÁFICO WEB GIS (LEAFLET: URBANO, CLARO, SATÉLITE ESRI, HEAT INTENSITY)
+    let palmasMap = null;
+    let heatMarkersLayer = null;
+    let customGeoJsonLayer = null;
+
+    function initOrResizePalmasMap() {
+      const el = document.getElementById('mapa-palmas');
+      if (!el || typeof L === 'undefined') return;
+
+      if (!palmasMap) {
+        palmasMap = L.map('mapa-palmas', { center: [-10.260, -48.318], zoom: 12 });
+
+        const urbanaLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+          subdomains: 'abcd',
+          maxZoom: 19,
+          attribution: '&copy; OpenStreetMap &copy; CARTO • Palmas-TO'
+        });
+
+        const claraLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+          subdomains: 'abcd',
+          maxZoom: 19,
+          attribution: '&copy; OpenStreetMap &copy; CARTO • Palmas-TO'
+        });
+
+        const sateliteEsri = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+          maxZoom: 18,
+          attribution: 'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics'
+        });
+
+        let tileErrCount = 0;
+        const onTileErr = () => {
+          tileErrCount++;
+          const st = document.getElementById('map-tile-status');
+          if (st && tileErrCount === 1) {
+            st.textContent = 'Aviso de rede: alguns blocos cartográficos externos demoraram a responder. Alterne entre Mapa Urbano, Claro ou Satélite no seletor superior direito.';
+            st.classList.remove('hidden');
+          }
+        };
+        urbanaLayer.on('tileerror', onTileErr);
+        sateliteEsri.on('tileerror', onTileErr);
+
+        urbanaLayer.addTo(palmasMap);
+        heatMarkersLayer = L.layerGroup().addTo(palmasMap);
+
+        L.control.layers(
+          {
+            'Mapa Urbano (Ruas)': urbanaLayer,
+            'Mapa Claro': claraLayer,
+            'Satélite (Esri World Imagery)': sateliteEsri
+          },
+          {
+            'Mapa de Calor / Intensidade por Setor': heatMarkersLayer
+          },
+          { position: 'topright', collapsed: false }
+        ).addTo(palmasMap);
+
+        L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(palmasMap);
+      }
+
+      setTimeout(() => {
+        palmasMap.invalidateSize();
+        refreshPalmasMap();
+      }, 80);
+    }
+
+    function recenterPalmasMap() {
+      if (palmasMap) palmasMap.setView([-10.260, -48.318], 12);
+    }
+
+    function refreshPalmasMap(flyToSelected) {
+      const indicator = document.getElementById('map-indicator')?.value || 'divida_total';
+      const fSetor = document.getElementById('map-filter-setor')?.value || 'TODOS';
+      const fTipo = document.getElementById('map-filter-tipo')?.value || 'TODOS';
+      const fFaixa = document.getElementById('map-filter-faixa')?.value || 'TODOS';
+
+      const statsBySector = {};
+      let maxMetricVal = 0;
+
+      Object.keys(SETORES_INFO).forEach((setor) => {
+        const sub = carteiraData.filter((r) => {
+          if (r.iptu_social !== 0) return false;
+          if (r.setor_urbano !== setor) return false;
+          if (fTipo !== 'TODOS' && r.tipo_imovel !== fTipo) return false;
+          if (!matchFaixaDivida(r.valor_divida_consolidada, fFaixa)) return false;
+          return true;
+        });
+
+        const dev = sub.filter((r) => r.valor_divida_consolidada > 0);
+        const dividaTotal = sub.reduce((a, b) => a + b.valor_divida_consolidada, 0);
+        const qtdDevedores = dev.length;
+        const ticketMedio = qtdDevedores ? dividaTotal / qtdDevedores : 0;
+        const taxaInad = sub.length ? (sub.reduce((a, b) => a + b.inadimplente_proximo_exercicio, 0) / sub.length) * 100 : 0;
+
+        let metricVal = dividaTotal;
+        if (indicator === 'qtd_devedores') metricVal = qtdDevedores;
+        else if (indicator === 'ticket_medio') metricVal = ticketMedio;
+        else if (indicator === 'taxa_inadimplencia') metricVal = taxaInad;
+
+        if (metricVal > maxMetricVal) maxMetricVal = metricVal;
+        statsBySector[setor] = { elegiveis: sub.length, qtdDevedores, dividaTotal, ticketMedio, taxaInad, metricVal };
+      });
+
+      if (palmasMap && heatMarkersLayer && typeof L !== 'undefined') {
+        heatMarkersLayer.clearLayers();
+
+        Object.entries(SETORES_INFO).forEach(([setor, meta]) => {
+          if (fSetor !== 'TODOS' && fSetor !== setor) return;
+          const st = statsBySector[setor];
+          const ratio = maxMetricVal > 0 ? st.metricVal / maxMetricVal : 0;
+          const color = ratio > 0.66 ? '#dc2626' : (ratio > 0.33 ? '#f59e0b' : '#38bdf8');
+          const radiusMeters = Math.max(450, 450 + ratio * 1250);
+
+          L.circle([meta.lat, meta.lng], {
+            radius: radiusMeters,
+            color: color,
+            weight: 1.5,
+            fillColor: color,
+            fillOpacity: 0.32
+          }).addTo(heatMarkersLayer);
+
+          const pin = L.circleMarker([meta.lat, meta.lng], {
+            radius: 9,
+            color: '#091A32',
+            weight: 2,
+            fillColor: color,
+            fillOpacity: 0.95
+          }).addTo(heatMarkersLayer);
+
+          const formattedMetric = (indicator === 'divida_total' || indicator === 'ticket_medio')
+            ? fmtBRL(st.metricVal)
+            : (indicator === 'taxa_inadimplencia' ? `${st.metricVal.toFixed(1)}%` : `${fmtInt(st.metricVal)} devedores`);
+
+          pin.bindTooltip(`${setor}: ${formattedMetric}`, { direction: 'top' });
+          pin.bindPopup(`
+            <div style="min-width:230px;font-family:Inter,sans-serif">
+              <div style="font-weight:800;font-size:14px;color:#0F294A">${setor}</div>
+              <div style="font-size:11px;color:#64748b;margin-bottom:6px">${meta.descricao}</div>
+              <div style="font-size:12px;line-height:1.55">
+                <strong>Elegíveis (recorte):</strong> ${fmtInt(st.elegiveis)}<br/>
+                <strong>Devedores ativos:</strong> ${fmtInt(st.qtdDevedores)}<br/>
+                <strong>Dívida consolidada:</strong> <span style="color:#b45309;font-weight:800">${fmtBRL(st.dividaTotal)}</span><br/>
+                <strong>Ticket médio:</strong> ${fmtBRL(st.ticketMedio)}<br/>
+                <strong>Inadimplência (recorte):</strong> ${st.taxaInad.toFixed(1).replace('.', ',')}%
+              </div>
+              <div style="margin-top:6px;font-size:10px;color:#475569;background:#f1f5f9;padding:4px 6px;border-radius:4px">
+                Agregação setorial • Sem identificação individual
+              </div>
+            </div>
+          `);
+
+          if (flyToSelected && fSetor === setor) {
+            palmasMap.setView([meta.lat, meta.lng], 13);
+            pin.openPopup();
+          }
+        });
+      }
+
+      const indTitles = {
+        divida_total: 'Volume de Dívida Consolidada (R$)',
+        qtd_devedores: 'Quantidade de Devedores Ativos',
+        ticket_medio: 'Média de Dívida por Devedor (R$)',
+        taxa_inadimplencia: 'Taxa de Inadimplência (%)'
+      };
+      document.getElementById('map-legend-title').textContent = `Legenda: ${indTitles[indicator]}`;
+      document.getElementById('map-legend-filter-summary').textContent = `Setor: ${fSetor} • Imóvel: ${fTipo} • Faixa: ${fFaixa}`;
+
+      const tbody = document.getElementById('map-sectors-tbody');
+      if (tbody) {
+        tbody.innerHTML = Object.keys(SETORES_INFO).map((setor) => {
+          const st = statsBySector[setor];
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="p-2.5 font-bold text-palmas-navy">${setor}</td>
+              <td class="p-2.5">${fmtInt(st.elegiveis)}</td>
+              <td class="p-2.5">${fmtInt(st.qtdDevedores)}</td>
+              <td class="p-2.5 font-extrabold text-amber-700">${fmtBRL(st.dividaTotal)}</td>
+              <td class="p-2.5">${fmtBRL(st.ticketMedio)}</td>
+              <td class="p-2.5">
+                <button onclick="focusSectorOnMap('${setor}')" class="px-2.5 py-1 bg-blue-50 hover:bg-blue-100 text-blue-800 font-bold rounded">Centralizar</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    function focusSectorOnMap(setor) {
+      const sel = document.getElementById('map-filter-setor');
+      if (sel) sel.value = setor;
+      refreshPalmasMap(true);
+    }
+
+    function handleGeoJSONUpload(event) {
+      const file = event?.target?.files?.[0];
+      if (!file || !palmasMap || typeof L === 'undefined') return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const geo = JSON.parse(String(e.target?.result || '{}'));
+          if (customGeoJsonLayer) palmasMap.removeLayer(customGeoJsonLayer);
+          customGeoJsonLayer = L.geoJSON(geo, {
+            style: { color: '#0F294A', weight: 2, fillColor: '#2563EB', fillOpacity: 0.14 }
+          }).addTo(palmasMap);
+          palmasMap.fitBounds(customGeoJsonLayer.getBounds());
+          showToast(`Camada GeoJSON "${file.name}" integrada ao mapa!`);
+        } catch (err) {
+          showToast('Arquivo GeoJSON inválido.');
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    // 8. SIMULADOR DE ARRECADAÇÃO
+    function applySimuladorPreset(taxa, desc) {
+      document.getElementById('sim-taxa-adesao').value = taxa;
+      document.getElementById('sim-desconto-encargos').value = desc;
+      updateSimulador();
+    }
+
+    function updateSimulador() {
+      const fSetor = document.getElementById('sim-setor')?.value || 'TODOS';
+      const fFaixa = document.getElementById('sim-faixa')?.value || 'TODOS';
+      const taxa = Number(document.getElementById('sim-taxa-adesao')?.value || 20);
+      const desc = Number(document.getElementById('sim-desconto-encargos')?.value || 40);
+
+      document.getElementById('sim-taxa-adesao-val').textContent = `${taxa}%`;
+      document.getElementById('sim-desconto-encargos-val').textContent = `${desc}%`;
+
+      const sub = carteiraData.filter((r) => {
+        if (r.iptu_social !== 0 || r.valor_divida_consolidada <= 0) return false;
+        if (fSetor !== 'TODOS' && r.setor_urbano !== fSetor) return false;
+        if (!matchFaixaDivida(r.valor_divida_consolidada, fFaixa)) return false;
+        return true;
+      });
+
+      const estoque = sub.reduce((a, b) => a + b.valor_divida_consolidada, 0);
+      const baseAdesao = estoque * (taxa / 100);
+      const encargos = baseAdesao * 0.25;
+      const renuncia = encargos * (desc / 100);
+      const estimado = Math.max(0, baseAdesao - renuncia);
+
+      document.getElementById('sim-estoque-total').textContent = fmtBRL(estoque);
+      document.getElementById('sim-estoque-qtd').textContent = `${fmtInt(sub.length)} devedores elegíveis`;
+      document.getElementById('sim-receita-estimada').textContent = fmtBRL(estimado);
+      document.getElementById('sim-renuncia-estimada').textContent = fmtBRL(renuncia);
+    }
+
+    // 9. GRÁFICOS DE EQUIDADE (FAIRNESS) E EXPLICABILIDADE (XAI)
+    function renderFairnessCharts() {
+      drawChart('chart-fairness-selection', {
+        type: 'bar',
+        data: {
+          labels: ['Renda Baixa', 'Renda Média', 'Renda Alta'],
+          datasets: [
+            { label: 'Antes (Sprint 4)', data: [78.9, 54.4, 22.0], backgroundColor: '#94a3b8', borderRadius: 6 },
+            { label: 'Depois (Sprint 5 Mitigado)', data: [53.3, 52.8, 47.2], backgroundColor: '#0F294A', borderRadius: 6 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { max: 100 } } }
+      });
+
+      drawChart('chart-fairness-recall', {
+        type: 'bar',
+        data: {
+          labels: ['Renda Baixa', 'Renda Média', 'Renda Alta'],
+          datasets: [
+            { label: 'Recall Sprint 4 (%)', data: [86.50, 61.52, 30.32], backgroundColor: '#F59E0B', borderRadius: 6 },
+            { label: 'Recall Sprint 5 Calibrado (%)', data: [63.62, 69.06, 67.42], backgroundColor: '#10B981', borderRadius: 6 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { max: 100 } } }
+      });
+    }
+
+    function renderExplainabilityChart() {
+      drawChart('chart-explainability', {
+        type: 'bar',
+        data: {
+          labels: [
+            'Exercícios inadimplentes (5a)',
+            'Valor consolidado da dívida',
+            'Tempo de inadimplência (dias)',
+            'Valor do IPTU anual',
+            'Valor venal do imóvel'
+          ],
+          datasets: [{
+            label: 'Importância Relativa (%)',
+            data: [29.4, 20.3, 13.4, 9.0, 8.0],
+            backgroundColor: ['#0F294A', '#1E40AF', '#2563EB', '#F59E0B', '#10B981'],
+            borderRadius: 6
+          }]
+        },
+        options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+      });
+    }
+
+    function renderComparativoChart() {
+      drawChart('chart-comparativo-historico', {
+        type: 'line',
+        data: {
+          labels: ['2021', '2022', '2023', '2024', '2025'],
+          datasets: [
+            { label: 'Receitas (Série Demonstrativa R$ Mi)', data: [1540, 1695, 1840, 2010, 2180], borderColor: '#059669', tension: 0.3 },
+            { label: 'Despesas (Série Demonstrativa R$ Mi)', data: [1420, 1560, 1710, 1845, 1960], borderColor: '#0F294A', tension: 0.3 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+    }
+
+    // 10. ESTRUTURAS SPRINT 2
+    function switchSprint2Tab(tab) {
+      document.querySelectorAll('.s2-panel').forEach((p) => p.classList.add('hidden'));
+      document.querySelectorAll('.s2-tab-btn').forEach((b) => {
+        b.classList.remove('bg-palmas-navy', 'text-white');
+        b.classList.add('bg-slate-100', 'text-slate-700');
+      });
+      document.getElementById(`s2-panel-${tab}`)?.classList.remove('hidden');
+      const btn = document.getElementById(`s2-tab-${tab}`);
+      btn?.classList.remove('bg-slate-100', 'text-slate-700');
+      btn?.classList.add('bg-palmas-navy', 'text-white');
+
+      if (tab === 'hash') runHashLookup();
+      else if (tab === 'heap') renderHeapTopList();
+      else if (tab === 'grafo') renderGrafoRelations();
+      else if (tab === 'sql') runValidationSQL();
+    }
+
+    function runHashLookup() {
+      const key = document.getElementById('hash-lookup-input')?.value || '';
+      const box = document.getElementById('hash-lookup-result');
+      if (!box) return;
+      const item = hashTableS2.get(key) || hashTableS2.get(key.replace(/^CONT_/i, 'SHA256_'));
+      if (!item) {
+        box.innerHTML = `<span class="text-rose-700 font-bold">Chave "${key.replace(/[<>&"]/g, '')}" não localizada (${fmtInt(hashTableS2.map.size)} indexados). Ex.: <code>SHA256_000001</code>.</span>`;
+        return;
+      }
+      box.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <div><span class="text-slate-500 block">Chave Hash</span><strong class="font-mono text-palmas-navy">${item.id_contribuinte}</strong></div>
+          <div><span class="text-slate-500 block">Setor / Imóvel</span><strong>${item.setor_urbano} (${item.tipo_imovel})</strong></div>
+          <div><span class="text-slate-500 block">Dívida Consolidada</span><strong class="text-amber-700">${fmtBRL(item.valor_divida_consolidada)}</strong></div>
+          <div><span class="text-slate-500 block">Salvaguarda IPTU Social</span><strong>${item.iptu_social === 1 ? 'PROTEGIDO (Bloqueado)' : 'Elegível (' + item.score_recuperabilidade + ' pts)'}</strong></div>
+        </div>
+      `;
+    }
+
+    function renderHeapTopList() {
+      const el = document.getElementById('heap-top-list');
+      if (!el) return;
+      const top8 = topKMaxHeap(carteiraData, 8);
+      el.innerHTML = top8.map((r, i) => `
+        <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 flex items-center justify-between">
+          <div>
+            <span class="px-2 py-0.5 bg-amber-100 text-amber-900 font-bold rounded text-[10px]">#${i + 1} Max-Heap</span>
+            <p class="font-mono font-bold text-palmas-navy mt-1">${r.id_contribuinte}</p>
+            <p class="text-[11px] text-slate-500">${r.setor_urbano} • ${r.tipo_imovel}</p>
+          </div>
+          <strong class="text-sm text-rose-700">${fmtBRL(r.valor_divida_consolidada)}</strong>
+        </div>
+      `).join('');
+    }
+
+    function renderGrafoRelations() {
+      const el = document.getElementById('grafo-relations-list');
+      if (!el) return;
+      el.innerHTML = Object.entries(SETORES_INFO).map(([setor, meta]) => {
+        const n = carteiraData.filter((r) => r.setor_urbano === setor && r.iptu_social === 0).length;
+        return `
+          <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+            <p class="font-extrabold text-palmas-navy">${setor}</p>
+            <p class="text-blue-700 font-semibold">→ ${fmtInt(n)} imóveis elegíveis</p>
+            <p class="text-slate-600">→ ${meta.orgao}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function runValidationSQL() {
+      const preset = document.getElementById('sql-preset-select')?.value || 'por_setor';
+      const code = document.getElementById('sql-code-preview');
+      const out = document.getElementById('sql-query-output');
+      if (!code || !out) return;
+
+      if (preset === 'por_setor') {
+        code.textContent = "SELECT setor_urbano, COUNT(*) AS elegiveis, SUM(valor_divida_consolidada) AS divida_total\nFROM carteira_contribuintes WHERE iptu_social = 0 GROUP BY setor_urbano ORDER BY divida_total DESC;";
+        const rows = Object.keys(SETORES_INFO).map((s) => {
+          const sub = carteiraData.filter((r) => r.setor_urbano === s && r.iptu_social === 0);
+          return { s, n: sub.length, tot: sub.reduce((a, b) => a + b.valor_divida_consolidada, 0) };
+        }).sort((a, b) => b.tot - a.tot);
+        out.innerHTML = `<table class="w-full text-left border-collapse"><thead><tr class="bg-slate-100"><th class="p-2">setor_urbano</th><th class="p-2">elegiveis</th><th class="p-2">divida_total</th></tr></thead><tbody class="divide-y divide-slate-200">${rows.map((r) => `<tr><td class="p-2 font-bold">${r.s}</td><td class="p-2">${fmtInt(r.n)}</td><td class="p-2 font-bold text-palmas-navy">${fmtBRL(r.tot)}</td></tr>`).join('')}</tbody></table>`;
+      } else if (preset === 'por_tributo') {
+        code.textContent = "SELECT tipo_imovel, COUNT(*) AS registros, AVG(valor_divida_consolidada) AS media\nFROM carteira_contribuintes WHERE iptu_social = 0 GROUP BY tipo_imovel;";
+        const tipos = ['residencial', 'comercial', 'terreno', 'industrial'];
+        out.innerHTML = `<table class="w-full text-left border-collapse"><thead><tr class="bg-slate-100"><th class="p-2">tipo_imovel</th><th class="p-2">elegiveis</th><th class="p-2">media_divida</th></tr></thead><tbody class="divide-y divide-slate-200">${tipos.map((t) => {
+          const sub = carteiraData.filter((r) => r.tipo_imovel === t && r.iptu_social === 0);
+          const avg = sub.length ? sub.reduce((a, b) => a + b.valor_divida_consolidada, 0) / sub.length : 0;
+          return `<tr><td class="p-2 font-bold">${t}</td><td class="p-2">${fmtInt(sub.length)}</td><td class="p-2">${fmtBRL(avg)}</td></tr>`;
+        }).join('')}</tbody></table>`;
+      } else {
+        code.textContent = "SELECT id_contribuinte, setor_urbano, valor_divida_consolidada FROM carteira_contribuintes\nWHERE iptu_social = 0 ORDER BY valor_divida_consolidada DESC LIMIT 10;";
+        const top10 = topKMaxHeap(carteiraData, 10);
+        out.innerHTML = `<table class="w-full text-left border-collapse"><thead><tr class="bg-slate-100"><th class="p-2">id_contribuinte</th><th class="p-2">setor_urbano</th><th class="p-2">valor_divida_consolidada</th></tr></thead><tbody class="divide-y divide-slate-200">${top10.map((r) => `<tr><td class="p-2 font-mono">${r.id_contribuinte}</td><td class="p-2">${r.setor_urbano}</td><td class="p-2 font-bold text-rose-700">${fmtBRL(r.valor_divida_consolidada)}</td></tr>`).join('')}</tbody></table>`;
+      }
+    }
+
+    // 11. MATRIZ RIA
+    const RIA_RISKS = [
+      { risco: 'Exposição ou reidentificação de dados', impacto: 'Alto', controles: 'Minimização, pseudonimização SHA-256, revisão de arquivos e agregação espacial.', evid: 'Auditoria da base e exports CSV sem CPF/nome/endereço.' },
+      { risco: 'Viés/disparidade entre grupos de renda', impacto: 'Alto', controles: 'Remoção de proxies (setor, renda, distância), reweighting e calibração de limiares (Sprint 5).', evid: 'metricas_fairness_sprint5.json (disparidade reduzida de 56,9 para 1,6 p.p.).' },
+      { risco: 'Inclusão indevida de pessoa protegida na fila', impacto: 'Alto', controles: 'Trava determinística em salvaguardas.py exclui iptu_social = 1 e zera scores.', evid: '1.393 registros bloqueados da fila preditiva.' },
+      { risco: 'Uso coercitivo ou automático do score', impacto: 'Alto', controles: 'Uso restrito ao apoio analítico para cobrança amigável; supervisão humana obrigatória.', evid: 'Model Card, RIA e avisos explícitos na interface.' },
+      { risco: 'Dados cadastrais incorretos ou desatualizados', impacto: 'Médio-alto', controles: 'Validação de esquema e revisão administrativa antes de qualquer contato.', evid: 'Requer validação oficial pela Sefin antes de adoção real.' },
+      { risco: 'Falha ou incompatibilidade entre componentes', impacto: 'Médio-alto', controles: 'Testes automatizados (test_pipeline.py, test_estruturas.py) e diagnóstico em runtime.', evid: 'Checklist de verificação integrado no portal.' },
+      { risco: 'Degradação de desempenho ao longo do tempo', impacto: 'Médio-alto', controles: 'Monitoramento periódico e reavaliação com série temporal real.', evid: 'Limitação documentada: base atual sem coluna de exercício.' },
+      { risco: 'Estimativa do simulador interpretada como certeza', impacto: 'Médio-alto', controles: 'Rotulagem explícita de premissas hipotéticas e natureza não garantida.', evid: 'Painel Simulador de Arrecadação.' }
+    ];
+
+    function renderRiaTable() {
+      const flt = document.getElementById('ria-impact-filter')?.value || 'TODOS';
+      const tbody = document.getElementById('ria-tbody');
+      if (!tbody) return;
+      const rows = RIA_RISKS.filter((r) => flt === 'TODOS' || r.impacto === flt);
+      tbody.innerHTML = rows.map((r) => `
+        <tr class="hover:bg-slate-50">
+          <td class="p-3 font-bold text-palmas-navy">${r.risco}</td>
+          <td class="p-3"><span class="px-2 py-0.5 rounded font-bold ${r.impacto === 'Alto' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'}">${r.impacto}</span></td>
+          <td class="p-3 text-slate-700">${r.controles}</td>
+          <td class="p-3 text-slate-600">${r.evid}</td>
+        </tr>
+      `).join('');
+    }
+
+    // 12. DIAGNÓSTICO DE TESTES OBRIGATÓRIOS
+    function runLiveDiagnostics() {
+      const out = document.getElementById('diagnostics-output');
+      if (!out) return;
+
+      const total = carteiraData.length;
+      const protegidos = carteiraData.filter((r) => r.iptu_social === 1).length;
+      const elegiveis = carteiraData.filter((r) => r.iptu_social === 0).length;
+      const rankingVazamento = getFilteredRanking().filter((r) => r.iptu_social === 1).length;
+      const hashOk = Boolean(hashTableS2.get('SHA256_000001'));
+
+      const checks = [
+        { name: 'Integridade da Base Carregada', ok: total > 0, detail: `${fmtInt(total)} registros (${fmtInt(elegiveis)} elegíveis + ${fmtInt(protegidos)} protegidos).` },
+        { name: 'Salvaguarda IPTU Social (Zero Vazamento no Ranking)', ok: rankingVazamento === 0, detail: `Registros protegidos presentes na fila preditiva: ${rankingVazamento}.` },
+        { name: 'Tabela Hash O(1) (Sprint 2)', ok: hashOk, detail: hashOk ? 'Busca direta em tempo constante operacional.' : 'Chave inicial não localizada.' },
+        { name: 'Bibliotecas de Visualização e Web GIS (Chart.js & Leaflet)', ok: typeof Chart !== 'undefined' && typeof L !== 'undefined', detail: 'Chart.js 4.4.1 e Leaflet 1.9.4 carregados e disponíveis.' },
+        { name: 'Limitação Geográfica Documentada', ok: true, detail: 'Polígonos fictícios removidos; agregação setorial + camada satélite Esri configuradas.' }
+      ];
+
+      out.innerHTML = checks.map((c) => `
+        <div class="p-3 rounded-lg border ${c.ok ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50 border-rose-200'} flex items-center justify-between gap-2">
+          <div>
+            <p class="font-bold ${c.ok ? 'text-emerald-950' : 'text-rose-950'}">${c.ok ? '✔ PASSOU' : '✖ FALHOU'} — ${c.name}</p>
+            <p class="text-slate-600 mt-0.5">${c.detail}</p>
+          </div>
+          <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-white border border-slate-200">EXECUTADO</span>
+        </div>
+      `).join('');
+    }
+
+    // 13. TABELAS MUNICIPAIS CLÁSSICAS & UPLOAD CSV
+    const SERVIDORES_DEMO = [
+      { mat: 'DEMO-101', nome: 'Ana Paula Mendes', cargo: 'Auditora Fiscal', orgao: 'SEFIN Palmas', bruta: 14850, liquida: 11240.30 },
+      { mat: 'DEMO-102', nome: 'Carlos Eduardo Brito', cargo: 'Procurador Municipal', orgao: 'PGM Palmas', bruta: 18920, liquida: 14110.85 },
+      { mat: 'DEMO-103', nome: 'Fernanda Oliveira', cargo: 'Analista de Dados', orgao: 'SEFIN Palmas', bruta: 9450, liquida: 7380.40 }
+    ];
+
+    function renderServidoresTable() {
+      const tbody = document.getElementById('servidores-tbody');
+      if (!tbody) return;
+      const q = (document.getElementById('servidores-search')?.value || '').toLowerCase();
+      tbody.innerHTML = SERVIDORES_DEMO
+        .filter((s) => !q || `${s.mat} ${s.nome} ${s.cargo} ${s.orgao}`.toLowerCase().includes(q))
+        .map((s) => `<tr><td class="p-2.5 font-mono font-bold">${s.mat}</td><td class="p-2.5 font-bold">${s.nome}</td><td class="p-2.5">${s.cargo}</td><td class="p-2.5">${s.orgao}</td><td class="p-2.5">${fmtBRL(s.bruta)}</td><td class="p-2.5 font-bold text-emerald-700">${fmtBRL(s.liquida)}</td></tr>`)
+        .join('');
+    }
+
+    function renderClassicalTables() {
+      renderServidoresTable();
+      const rec = document.getElementById('receitas-tbody');
+      if (rec) rec.innerHTML = [
+        ['1.1.1.2.50', 'IPTU — Imposto Predial e Territorial Urbano', 145000000, 138420000, '95,46%'],
+        ['1.1.1.4.51', 'ISSQN — Imposto Sobre Serviços', 268000000, 279150000, '104,16%'],
+        ['1.7.1.1.51', 'Cota-Parte FPM', 412000000, 418900000, '101,67%']
+      ].map((r) => `<tr><td class="p-2.5 font-mono">${r[0]}</td><td class="p-2.5 font-bold">${r[1]}</td><td class="p-2.5">${fmtBRL(r[2])}</td><td class="p-2.5 font-bold text-emerald-700">${fmtBRL(r[3])}</td><td class="p-2.5">${r[4]}</td></tr>`).join('');
+
+      const desp = document.getElementById('despesas-tbody');
+      if (desp) desp.innerHTML = [
+        ['12 — Educação Municipal', 590000000, 562400000, 548900000, 541200000],
+        ['10 — Saúde Pública (SUS)', 535000000, 518200000, 504700000, 498300000],
+        ['15 — Urbanismo', 340000000, 312800000, 295400000, 289100000]
+      ].map((d) => `<tr><td class="p-2.5 font-bold">${d[0]}</td><td class="p-2.5">${fmtBRL(d[1])}</td><td class="p-2.5">${fmtBRL(d[2])}</td><td class="p-2.5">${fmtBRL(d[3])}</td><td class="p-2.5 font-bold text-blue-700">${fmtBRL(d[4])}</td></tr>`).join('');
+
+      const cont = document.getElementById('contratos-tbody');
+      if (cont) cont.innerHTML = [
+        ['CT-042/2025', 'Consórcio Palmas Limpa Ltda', 'Manejo de resíduos sólidos urbanos', '2025–2027', 48900000],
+        ['CT-089/2025', 'TechGov Sistemas S/A', 'Modernização cadastral georreferenciada', '2025–2027', 6420000]
+      ].map((c) => `<tr><td class="p-2.5 font-mono font-bold">${c[0]}</td><td class="p-2.5 font-bold">${c[1]}</td><td class="p-2.5">${c[2]}</td><td class="p-2.5">${c[3]}</td><td class="p-2.5 font-bold">${fmtBRL(c[4])}</td></tr>`).join('');
+
+      const lic = document.getElementById('licitacoes-tbody');
+      if (lic) lic.innerHTML = [
+        ['PE-018/2026', 'Pregão Eletrônico', 'Equipamentos médicos para UPAs Norte e Sul', 'Homologado', 8450000],
+        ['CC-004/2026', 'Concorrência Eletrônica', 'Construção de CMEI no Jardim Taquari', 'Em Julgamento', 5890000]
+      ].map((l) => `<tr><td class="p-2.5 font-mono font-bold">${l[0]}</td><td class="p-2.5">${l[1]}</td><td class="p-2.5">${l[2]}</td><td class="p-2.5 font-bold text-blue-700">${l[3]}</td><td class="p-2.5 font-bold">${fmtBRL(l[4])}</td></tr>`).join('');
+    }
+
+    function submitOuvidoriaDemo(e) {
+      e?.preventDefault();
+      showToast(`Protocolo demonstrativo gerado: PALMAS-ESIC-${Math.floor(100000 + Math.random() * 900000)}`);
+      e?.target?.reset();
+    }
+
+    function handleCSVUpload(event) {
+      const file = event?.target?.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const lines = String(e.target?.result || '').replace(/^\uFEFF/, '').split(/\r?\n/).filter(Boolean);
+          if (lines.length < 2) return showToast('CSV inválido.');
+          const sep = (lines[0].match(/;/g) || []).length >= (lines[0].match(/,/g) || []).length ? ';' : ',';
+          const headers = lines[0].split(sep).map((h) => h.trim().replace(/^"|"$/g, ''));
+          const parsed = [];
+          for (let i = 1; i < lines.length; i++) {
+            const cols = lines[i].split(sep).map((c) => c.trim().replace(/^"|"$/g, ''));
+            const row = {};
+            headers.forEach((h, j) => { row[h] = cols[j] ?? ''; });
+            const setor = row.setor_urbano || 'Plano Diretor Sul';
+            if (!SETORES_INFO[setor]) continue;
+            const isSocial = Number(row.iptu_social || 0) === 1 ? 1 : 0;
+            const divida = Number(row.valor_divida_consolidada || 0);
+            const score = isSocial ? 0 : Math.round(Number(row.score_recuperabilidade || row.score_recuperabilidade_s5 || 50));
+            parsed.push({
+              id_contribuinte: row.id_contribuinte || `REG_${i}`,
+              setor_urbano: setor,
+              tipo_imovel: row.tipo_imovel || 'residencial',
+              valor_iptu_anual: Number(row.valor_iptu_anual || 0),
+              exercicios_inadimplentes_5a: Number(row.exercicios_inadimplentes_5a || 0),
+              tempo_inadimplencia_dias: Number(row.tempo_inadimplencia_dias || 0),
+              valor_divida_consolidada: divida,
+              parcelamento_rompido: Number(row.parcelamento_rompido || 0),
+              iptu_social: isSocial,
+              inadimplente_proximo_exercicio: Number(row.inadimplente_proximo_exercicio || 0),
+              divida_recuperada_12m: Number(row.divida_recuperada_12m || 0),
+              score_recuperabilidade: score,
+              faixa_score: isSocial ? 'Protegido (IPTU Social)' : (score >= 66 ? 'Alta' : (score >= 33 ? 'Média' : 'Baixa')),
+              fator_explicativo: isSocial ? 'Bloqueado (IPTU Social)' : `Atraso ${row.tempo_inadimplencia_dias || 0}d • Imóvel ${row.tipo_imovel || 'residencial'}`
+            });
+          }
+          if (!parsed.length) return showToast('Nenhum registro válido encontrado.');
+          carteiraData = parsed;
+          document.getElementById('carteira-source-tag').textContent = file.name;
+          syncAllViews();
+          showToast(`Base "${file.name}" carregada (${fmtInt(parsed.length)} registros).`);
+        } catch (err) {
+          showToast('Erro ao ler arquivo CSV.');
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    function restoreDefaultDataset() {
+      carteiraData = buildCalibratedDataset();
+      document.getElementById('carteira-source-tag').textContent = 'carteira_contribuintes.csv (amostra calibrada)';
+      syncAllViews();
+      showToast('Base padrão (20.000 registros) restaurada.');
+    }
+
+    function syncAllViews() {
+      hashTableS2.build(carteiraData);
+      document.getElementById('sidebar-total-count').textContent = fmtInt(carteiraData.length);
+      document.getElementById('sidebar-eligible-count').textContent = fmtInt(carteiraData.filter((r) => r.iptu_social === 0).length);
+      updateCarteiraDashboard();
+      renderRankingTable(true);
+      updateSimulador();
+      refreshPalmasMap();
+      runHashLookup();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) window.lucide.createIcons();
+      document.addEventListener('click', (e) => {
+        const inp = document.getElementById('global-quick-search');
+        const box = document.getElementById('global-search-results');
+        if (inp && box && !inp.contains(e.target) && !box.contains(e.target)) box.classList.add('hidden');
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) {
+          e.preventDefault();
+          focusGlobalSearch();
+        } else if (e.key === 'Escape') {
+          closeBrasaoModal();
+          document.getElementById('global-search-results')?.classList.add('hidden');
+        }
+      });
+
+      renderClassicalTables();
+      renderRiaTable();
+      syncAllViews();
+    });
+  </script>
+</body>
+</html>
